@@ -52,12 +52,18 @@ public class APotions {
     public static final RegistryObject<Potion> LongSpelunker;
     public static final RegistryObject<Potion> StrongSpelunker;
     public static final RegistryObject<Potion> Extension;
+    public static final RegistryObject<Potion> Stride;
+    public static final RegistryObject<Potion> LongStride;
+    public static final RegistryObject<Potion> StrongStride;
     public static final RegistryObject<Potion> BrokenArmor;
     public static final RegistryObject<Potion> LongBrokenArmor;
     public static final RegistryObject<Potion> StrongBrokenArmor;
     public static final RegistryObject<Potion> RupturedArmor;
     public static final RegistryObject<Potion> LongRupturedArmor;
     public static final RegistryObject<Potion> StrongRupturedArmor;
+    public static final RegistryObject<Potion> ShatteredShield;
+    public static final RegistryObject<Potion> LongShatteredShield;
+    public static final RegistryObject<Potion> StrongShatteredShield;
     public static final RegistryObject<Potion> Misfire;
     public static final RegistryObject<Potion> LongMisfire;
     public static final RegistryObject<Potion> Lethargy;
@@ -79,6 +85,7 @@ public class APotions {
     public static final RegistryObject<Potion> StrongManaExhaustion;
     public static final RegistryObject<Potion> Confusion;
     public static final RegistryObject<Potion> LongConfusion;
+    public static final RegistryObject<Potion> StrongConfusion;
     public static final RegistryObject<Potion> Corruption;
     public static final RegistryObject<Potion> Burning;
     public static final RegistryObject<Potion> LongBurning;
@@ -92,6 +99,12 @@ public class APotions {
     public static final RegistryObject<Potion> StrongExtension;
     public static final RegistryObject<Potion> Reversion;
     public static final RegistryObject<Potion> StrongReversion;
+    public static final RegistryObject<Potion> Launching;
+    public static final RegistryObject<Potion> StrongLaunching;
+    public static final RegistryObject<Potion> Blasting;
+    public static final RegistryObject<Potion> StrongBlasting;
+    public static final RegistryObject<Potion> Teleportation;
+    public static final RegistryObject<Potion> StrongTeleportation;
 
     // Vanilla potions
     public static final RegistryObject<Potion> HealthBoost;
@@ -167,6 +180,10 @@ public class APotions {
         Extension = POTIONS.register("extension", () -> new Potion(new MobEffectInstance(AEffects.Extension.get(),1,0)));
         StrongExtension = POTIONS.register("strong_extension", () -> new Potion(new MobEffectInstance(AEffects.Extension.get(),1,1)));
 
+        Stride = POTIONS.register("stride", () -> new Potion(new MobEffectInstance(AEffects.Stride.get(),3600,0)));
+        LongStride = POTIONS.register("long_stride", () -> new Potion(new MobEffectInstance(AEffects.Stride.get(),9600,0)));
+        StrongStride = POTIONS.register("strong_stride", () -> new Potion(new MobEffectInstance(AEffects.Stride.get(),1800,1)));
+
         // Negative Effects
         BrokenArmor = POTIONS.register("broken_armor", () -> new Potion(new MobEffectInstance(AEffects.BrokenArmor.get(),900,0)));
         LongBrokenArmor = POTIONS.register("long_broken_armor", () -> new Potion(new MobEffectInstance(AEffects.BrokenArmor.get(),1800,0)));
@@ -175,6 +192,10 @@ public class APotions {
         RupturedArmor = POTIONS.register("ruptured_armor", () -> new Potion(new MobEffectInstance(AEffects.RupturedArmor.get(),900,0)));
         LongRupturedArmor = POTIONS.register("long_ruptured_armor", () -> new Potion(new MobEffectInstance(AEffects.RupturedArmor.get(),1800,0)));
         StrongRupturedArmor = POTIONS.register("strong_ruptured_armor", () -> new Potion(new MobEffectInstance(AEffects.RupturedArmor.get(),450,1)));
+
+        ShatteredShield = POTIONS.register("shattered_shield", () -> new Potion(new MobEffectInstance(AEffects.ShatteredShield.get(),900,0)));
+        LongShatteredShield = POTIONS.register("long_shattered_shield", () -> new Potion(new MobEffectInstance(AEffects.ShatteredShield.get(),1800,0)));
+        StrongShatteredShield = POTIONS.register("strong_shattered_shield", () -> new Potion(new MobEffectInstance(AEffects.ShatteredShield.get(),450,1)));
 
         Misfire = POTIONS.register("misfire", () -> new Potion(new MobEffectInstance(AEffects.Misfire.get(),1800,0)));
         LongMisfire = POTIONS.register("long_misfire", () -> new Potion(new MobEffectInstance(AEffects.Misfire.get(),4800,0)));
@@ -204,6 +225,7 @@ public class APotions {
 
         Confusion = POTIONS.register("confusion", ( ) -> new Potion(new MobEffectInstance(AEffects.Confusion.get(),900,0)));
         LongConfusion = POTIONS.register("long_confusion", () -> new Potion(new MobEffectInstance(AEffects.Confusion.get(),1800,0)));
+        StrongConfusion = POTIONS.register("strong_confusion", () -> new Potion(new MobEffectInstance(AEffects.Confusion.get(),450,1)));
 
         Corruption = POTIONS.register("corruption", () -> new Potion(new MobEffectInstance(AEffects.Corruption.get(),1,0)));
 
@@ -222,6 +244,16 @@ public class APotions {
 
         Reversion = POTIONS.register("reversion", () -> new Potion(new MobEffectInstance(AEffects.Reversion.get(),1,0)));
         StrongReversion = POTIONS.register("strong_reversion", () -> new Potion(new MobEffectInstance(AEffects.Reversion.get(),1,1)));
+
+        Launching = POTIONS.register("launching", () -> new Potion(new MobEffectInstance(AEffects.Launching.get(),1,0)));
+        StrongLaunching = POTIONS.register("strong_launching", () -> new Potion(new MobEffectInstance(AEffects.Launching.get(),1,1)));
+
+        Blasting = POTIONS.register("blasting", () -> new Potion(new MobEffectInstance(AEffects.Blasting.get(),1,0)));
+        StrongBlasting = POTIONS.register("strong_blasting", () -> new Potion(new MobEffectInstance(AEffects.Blasting.get(),1,1)));
+
+        // Neutral Effects
+        Teleportation = POTIONS.register("teleportation", () -> new Potion(new MobEffectInstance(AEffects.Teleportation.get(),1,0)));
+        StrongTeleportation = POTIONS.register("strong_teleportation", () -> new Potion(new MobEffectInstance(AEffects.Teleportation.get(),1,1)));
 
         // Vanilla potions
         HealthBoost = POTIONS.register("health_boost", () -> new Potion(new MobEffectInstance(MobEffects.HEALTH_BOOST,3600,0)));

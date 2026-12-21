@@ -1,0 +1,24 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:magma_cream"
+    }
+  ],
+  "result": {
+    "potion": "minecraft:fire_resistance"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "minecraft:long_fire_resistance"
+    }
+  }
+}

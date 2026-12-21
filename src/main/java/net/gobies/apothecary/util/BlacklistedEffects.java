@@ -16,7 +16,7 @@ public class BlacklistedEffects {
     private static Set<ResourceLocation> PURIFICATION_BLACKLISTED_EFFECTS = null;
     private static Set<ResourceLocation> CORRUPTION_BLACKLISTED_EFFECTS = null;
 
-    //Cleansed
+    // Cleansed
     public static void initCleansedBlacklist() {
         if (PURIFICATION_BLACKLISTED_EFFECTS == null) {
             PURIFICATION_BLACKLISTED_EFFECTS = new HashSet<>();
@@ -39,9 +39,7 @@ public class BlacklistedEffects {
         return effect.getCategory() == MobEffectCategory.HARMFUL && isHarmfulEffectBlacklisted(effect);
     }
 
-
-
-    //Corrupted
+    // Corrupted
     public static void initCorruptedBlacklist() {
         if (CORRUPTION_BLACKLISTED_EFFECTS == null) {
             CORRUPTION_BLACKLISTED_EFFECTS = new HashSet<>();

@@ -5,10 +5,13 @@
   "refmap": "apothecary.mixins.refmap.json",
   "plugin": "net.gobies.apothecary.AMixinPlugin",
   "mixins": [
+    "BrewingRecipeRegistryMixin",
     "ItemMixin",
     "LivingEntityMixin",
     "MobEffectMixin",
     "PlayerMixin",
+    "ServerItemCooldownsMixin",
+    "TargetingConditionsMixin",
     "WitchMixin",
     "accessor.ItemAccessor",
     "firstaid.ArmorUtilsMixin",
@@ -18,5 +21,9 @@
   "injectors": {
     "defaultRequire": 1
   },
-  "minVersion": "0.8"
+  "minVersion": "0.8",
+  "client": [
+    "GameRendererMixin",
+    "LocalPlayerMixin"
+  ]
 }

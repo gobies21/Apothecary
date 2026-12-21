@@ -1,0 +1,34 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "apothecary:magic_power"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ],
+  "result": {
+    "potion": "apothecary:magic_drain"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:long_magic_drain"
+    }
+  },
+  "strong": {
+    "ingredients": [
+      {
+        "item": "minecraft:glowstone_dust"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:strong_magic_drain"
+    }
+  }
+}

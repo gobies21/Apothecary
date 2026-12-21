@@ -1,0 +1,14 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:water"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:glowstone_dust"
+    }
+  ],
+  "result": {
+    "potion": "minecraft:thick"
+  }
+}

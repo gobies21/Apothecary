@@ -24,16 +24,16 @@ public class OreCompat {
         }
 
         if (ORE_BLOCKS.isEmpty()) {
-            ORE_BLOCKS.addAll(getOreString());
+            ORE_BLOCKS.addAll(getOreStrings());
         }
 
         return ORE_BLOCKS.contains(blockLocation.toString());
     }
 
-    private static Set<String> getOreString() {
+    private static Set<String> getOreStrings() {
         Set<String> ores = new HashSet<>();
         if (ModLoadedUtil.isIronsSpellbooksLoaded()) {
-            ores.addAll(Set.of("irons_spellbooks:mithril_ore", "irons_spellbooks:deepslate_mithril_ore"));
+            ores.addAll(Set.of("irons_spellbooks:arcane_debris", "irons_spellbooks:mithril_ore", "irons_spellbooks:deepslate_mithril_ore"));
         }
         if (ModList.get().isLoaded("additions")) {
             ores.addAll(Set.of("additions:tin_ore", "additions:deepslate_tin_ore", "additions:ruby_ore"));

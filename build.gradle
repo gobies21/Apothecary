@@ -95,7 +95,7 @@ dependencies {
 
     implementation fg.deobf("curse.maven:just-enough-effect-descriptions-jeed-532286:6172935")
 
-    implementation fg.deobf("curse.maven:blessfulled-1182590:6174088")
+    //implementation fg.deobf("curse.maven:blessfulled-1182590:6174088")
 
     implementation fg.deobf("curse.maven:neat-238372:5838485")
 
@@ -118,6 +118,7 @@ dependencies {
     //implementation fg.deobf("curse.maven:armor-set-bonuses-549892:6843216")
     runtimeOnly(fg.deobf("curse.maven:crafttweaker-239197:6914010"))
     compileOnly(fg.deobf("curse.maven:first-aid-276837:5531834"))
+    //runtimeOnly(fg.deobf("curse.maven:first-aid-276837:5531834"))
 
     implementation fg.deobf("curse.maven:just-a-lot-more-enchantments-865111:8130194")
     implementation fg.deobf("curse.maven:progressive-mechanics-library-1235043:7597380")

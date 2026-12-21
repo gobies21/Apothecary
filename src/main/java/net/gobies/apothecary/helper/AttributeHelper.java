@@ -24,7 +24,6 @@ public class AttributeHelper {
     private static final UUID HASTE_DIG_SPEED = UUID.fromString("e7e166af-47e9-497d-a0b4-64ce5a8ba78d");
     private static final UUID MINING_FATIGUE_DIG_SPEED = UUID.fromString("a7e166af-47e9-497d-a0b4-64ce5a8ba78c");
 
-
     public static void attachAttributes(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
             MobEffects.DAMAGE_RESISTANCE.addAttributeModifier(AAttributes.DAMAGE_RESISTANCE.get(), String.valueOf(RESISTANCE_DAMAGE_RESISTANCE), CommonConfig.RESISTANCE_DAMAGE_RESISTANCE.get(), AttributeModifier.Operation.MULTIPLY_BASE);

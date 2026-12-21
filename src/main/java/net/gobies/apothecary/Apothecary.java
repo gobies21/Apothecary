@@ -13,23 +13,33 @@ import net.gobies.apothecary.event.AttributeEvents;
 import net.gobies.apothecary.event.EffectEvents;
 import net.gobies.apothecary.event.WorldEvents;
 import net.gobies.apothecary.helper.AttributeHelper;
-import net.gobies.apothecary.init.AAttributes;
-import net.gobies.apothecary.init.AEffects;
-import net.gobies.apothecary.init.APotions;
+import net.gobies.apothecary.init.*;
+import net.gobies.apothecary.network.PacketHandler;
 import net.gobies.apothecary.recipe.ABrewing;
+import net.gobies.apothecary.util.AUtils;
+import net.gobies.apothecary.util.ModLoadedUtil;
 import net.gobies.apothecary.util.StackSizeSetter;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.*;
+import net.minecraft.world.item.alchemy.PotionUtils;
 import net.minecraftforge.client.event.RegisterGuiOverlaysEvent;
 import net.minecraftforge.client.gui.overlay.VanillaGuiOverlay;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.config.ModConfig;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.FMLLoadCompleteEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import org.slf4j.Logger;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 @Mod(Apothecary.MOD_ID)
 public class Apothecary {
@@ -40,31 +50,29 @@ public class Apothecary {
     public Apothecary() {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         MinecraftForge.EVENT_BUS.register(this);
+        AEffects.register(modBus);
         APotions.register(modBus);
         AAttributes.register(modBus);
+        ARecipes.register(modBus);
         EffectEvents.register();
-        WorldEvents.register();
         AttributeEvents.register();
-        MinecraftForge.EVENT_BUS.register(EffectEvents.class);
-        AEffects.register(modBus);
+        WorldEvents.register();
+        PacketHandler.registerMessages();
         modBus.addListener(this::commonSetup);
         modBus.addListener(this::registerGuiOverlays);
         modBus.addListener(AttributeHelper::attachAttributes);
+        modBus.addListener(Apothecary::disablePotions);
+        modBus.addListener(EventPriority.LOWEST, this::loadComplete);
         ModLoadingContext.get().registerConfig(ModConfig.Type.COMMON, CommonConfig.SPEC);
         ModLoadingContext.get().registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
     }
 
     public void commonSetup(final FMLCommonSetupEvent event) {
         event.enqueueWork(ABrewing::register);
-        event.enqueueWork(StackSizeSetter::setStackSize);
 
-        if (ModList.get().isLoaded("irons_spellbooks")) {
+        if (ModLoadedUtil.isIronsSpellbooksLoaded()) {
             IronsSpellbooksCompat.loadCompat();
             LOGGER.info("[Apothecary] Iron's Spellbooks Compat Loaded");
-        }
-        if (ModList.get().isLoaded("spartanweaponry")) {
-            SpartanWeaponryCompat.loadCompat();
-            LOGGER.info("[Apothecary] Spartan Weaponry Compat Loaded");
         }
         if (ModList.get().isLoaded("iceandfire")) {
             IceandFireCompat.loadCompat();
@@ -74,10 +82,25 @@ public class Apothecary {
             NaturalBlockingHandler.loadCompat();
             LOGGER.info("[Apothecary] JLME Compat Loaded");
         }
-        if (ModList.get().isLoaded("moreartifacts")) {
+        if (ModLoadedUtil.isMoreArtifactsLoaded()) {
             MoreArtifactsCompat.loadCompat();
             LOGGER.info("[Apothecary] More Artifacts Compat Loaded");
         }
+    }
+
+    public void loadComplete(final FMLLoadCompleteEvent event) {
+        event.enqueueWork(StackSizeSetter::setStackSize);
+    }
+
+    private static void disablePotions(BuildCreativeModeTabContentsEvent event) {
+        List<ItemStack> removed = new ArrayList<>();
+        for (Map.Entry<ItemStack, CreativeModeTab.TabVisibility> entry : event.getEntries()) {
+            ItemStack stack = entry.getKey();
+            if (AUtils.isPotionDisabled(PotionUtils.getPotion(stack)) || SpartanWeaponryCompat.isOilDisabled(stack)) {
+                removed.add(stack);
+            }
+        }
+        removed.forEach(event.getEntries()::remove);
     }
 
      private void registerGuiOverlays(RegisterGuiOverlaysEvent event) {

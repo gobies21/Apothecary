@@ -1,0 +1,34 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:raw_gold_block"
+    }
+  ],
+  "result": {
+    "potion": "apothecary:spelunker"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:long_spelunker"
+    }
+  },
+  "strong": {
+    "ingredients": [
+      {
+        "item": "minecraft:glowstone_dust"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:strong_spelunker"
+    }
+  }
+}
