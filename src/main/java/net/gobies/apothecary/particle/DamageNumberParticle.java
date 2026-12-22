@@ -52,7 +52,7 @@ public class DamageNumberParticle extends Particle {
         this.targetX = x + (left.x() * side * sideOffset);
         this.targetY = y;
         this.targetZ = z + (left.z() * side * sideOffset);
-        update();
+        this.setPos(this.targetX, this.targetY, this.targetZ);
         this.xo = this.x;
         this.yo = this.y;
         this.zo = this.z;
@@ -79,13 +79,16 @@ public class DamageNumberParticle extends Particle {
         float progress = (this.age + partialTick) / this.lifetime;
         float baseSize = 0.035F * ClientConfig.DAMAGE_NUMBER_SIZE.get().floatValue();
 
-        PoseStack pose = new PoseStack();
         Vec3 cameraPos = camera.getPosition();
-        pose.translate(
-                Mth.lerp(partialTick, this.xo, this.x) - cameraPos.x,
-                Mth.lerp(partialTick, this.yo, this.y) - cameraPos.y,
-                Mth.lerp(partialTick, this.zo, this.z) - cameraPos.z
+        Vec3 anchor = new Vec3(
+                Mth.lerp(partialTick, this.xo, this.x),
+                Mth.lerp(partialTick, this.yo, this.y),
+                Mth.lerp(partialTick, this.zo, this.z)
         );
+        Vec3 renderPos = anchor.add(cameraPos.subtract(anchor).normalize().scale(0.65));
+
+        PoseStack pose = new PoseStack();
+        pose.translate(renderPos.x - cameraPos.x, renderPos.y - cameraPos.y, renderPos.z - cameraPos.z);
         pose.mulPose(camera.rotation());
 
         float damagePop = progress < 0.2F ? Mth.lerp(progress / 0.2F, 1.55F, 1.0F) : 1.0F;
@@ -128,15 +131,7 @@ public class DamageNumberParticle extends Particle {
         this.yd -= 0.04 * this.gravity;
         this.targetY += this.yd;
         this.yd *= this.friction;
-        update();
-    }
-
-    private void update() {
-        Vec3 cameraPos = Minecraft.getInstance().gameRenderer.getMainCamera().getPosition();
-        Vec3 anchor = new Vec3(this.targetX, this.targetY, this.targetZ);
-        Vec3 direction = cameraPos.subtract(anchor).normalize();
-        Vec3 renderPos = anchor.add(direction.scale(0.65));
-        this.setPos(renderPos.x, renderPos.y, renderPos.z);
+        this.setPos(this.targetX, this.targetY, this.targetZ);
     }
 
     @Override
