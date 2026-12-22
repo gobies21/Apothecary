@@ -65,7 +65,7 @@ public class ArmorOverlay {
                 textureXOffset += 9;
             }
 
-            addBlitQuad(builder, startX + (i * 8), startY, textureXOffset, 0, 9, 9, 54.0F, 9.0F);
+            addBlitQuad(builder, startX + (i * 8), startY, textureXOffset, 9, 9, 54, 9);
         }
         BufferUploader.drawWithShader(builder.buildOrThrow());
 
@@ -107,7 +107,7 @@ public class ArmorOverlay {
             RenderSystem.setShaderTexture(0, VANILLA_GUI_ICONS);
             BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
             for (int i = 0; i < 10; i++) {
-                addBlitQuad(builder, startX + (i * 8), startY - 10, 0, 0, 9, 9, 9.0F, 9.0F);
+                addBlitQuad(builder, startX + (i * 8), startY - 10, 0, 9, 9, 9, 9);
             }
             BufferUploader.drawWithShader(builder.buildOrThrow());
         }
@@ -126,7 +126,7 @@ public class ArmorOverlay {
                 textureXOffset += 9;
             }
 
-            addBlitQuad(builder, startX + (i * 8), drawY, textureXOffset, 0, 9, 9, 54.0F, 9.0F);
+            addBlitQuad(builder, startX + (i * 8), drawY, textureXOffset, 9, 9, 54, 9);
         }
         BufferUploader.drawWithShader(builder.buildOrThrow());
 
@@ -170,11 +170,11 @@ public class ArmorOverlay {
             int iconX = startX + (i * 8) - 1;
 
             if (resistanceValue >= endPercent) {
-                addBlitQuad(builder, iconX, startY, 0, 0, 11, 11, 11, 11);
+                addBlitQuad(builder, iconX, startY, 0, 11, 11, 11, 11);
             } else {
                 int pixelWidth = (int) Math.ceil(((resistanceValue - startPercent) / 0.10) * 11.0);
                 if (pixelWidth > 0) {
-                    addBlitQuad(builder, iconX, startY, 0, 0, pixelWidth, 11, 11, 11);
+                    addBlitQuad(builder, iconX, startY, 0, pixelWidth, 11, 11, 11);
                 }
             }
         }
@@ -184,7 +184,7 @@ public class ArmorOverlay {
             RenderSystem.setShaderTexture(0, VANILLA_GUI_ICONS);
             BufferBuilder iconBuilder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
             for (int i = 0; i < 10; i++) {
-                addBlitQuad(iconBuilder, startX + (i * 8), startY + 1, 0, 0, 9, 9, 9, 9);
+                addBlitQuad(iconBuilder, startX + (i * 8), startY + 1, 0, 9, 9, 9, 9);
             }
             BufferUploader.drawWithShader(iconBuilder.buildOrThrow());
         }
@@ -228,7 +228,7 @@ public class ArmorOverlay {
             RenderSystem.setShaderTexture(0, VANILLA_GUI_ICONS);
             BufferBuilder builder = tesselator.begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
             for (int i = 0; i < 10; i++) {
-                addBlitQuad(builder, startX + (i * 8), drawY, 0, 0, 9, 9, 9, 9);
+                addBlitQuad(builder, startX + (i * 8), drawY, 0, 9, 9, 9, 9);
             }
             BufferUploader.drawWithShader(builder.buildOrThrow());
         }
@@ -246,7 +246,7 @@ public class ArmorOverlay {
             if (remainingWidth <= 0) break;
 
             int armorWidth = Math.min(remainingWidth, 9);
-            addBlitQuad(builder, startX + (slot * 8), drawY, 0, 0, armorWidth, 9, 9, 9);
+            addBlitQuad(builder, startX + (slot * 8), drawY, 0, armorWidth, 9, 9, 9);
         }
         BufferUploader.drawWithShader(builder.buildOrThrow());
 
@@ -269,7 +269,7 @@ public class ArmorOverlay {
                 int resistanceWidth = Math.min(Math.min(filledWidth, maxEdge), remainingWidth + 2);
 
                 if (resistanceWidth > minX) {
-                    addBlitQuad(resBuilder, startX + (slot * 8) - 1 + minX, drawY - 1, minX, 0, resistanceWidth - minX, 11, 11, 11);
+                    addBlitQuad(resBuilder, startX + (slot * 8) - 1 + minX, drawY - 1, minX, resistanceWidth - minX, 11, 11, 11);
                 }
             }
             BufferUploader.drawWithShader(resBuilder.buildOrThrow());
@@ -297,13 +297,13 @@ public class ArmorOverlay {
         RenderSystem.disableDepthTest();
     };
 
-    private static void addBlitQuad(BufferBuilder builder, int x, int y, int texX, int texY, int width, int height, float texWidth, float texHeight) {
+    private static void addBlitQuad(BufferBuilder builder, int x, int y, int texX, int width, int height, float texWidth, float texHeight) {
         float x1 = x + width;
         float y1 = y + height;
         float u0 = texX / texWidth;
         float u1 = (texX + width) / texWidth;
-        float v0 = texY / texHeight;
-        float v1 = (texY + height) / texHeight;
+        float v0 = 0 / texHeight;
+        float v1 = height / texHeight;
 
         builder.addVertex(x, y1, 0.0F).setUv(u0, v1);
         builder.addVertex(x1, y1, 0.0F).setUv(u1, v1);

@@ -1,0 +1,24 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "apothecary:archery"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ],
+  "result": {
+    "potion": "apothecary:misfire"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:long_misfire"
+    }
+  }
+}

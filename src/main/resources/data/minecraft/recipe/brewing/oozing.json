@@ -1,0 +1,14 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:slime_block"
+    }
+  ],
+  "result": {
+    "potion": "minecraft:oozing"
+  }
+}

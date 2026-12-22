@@ -1,0 +1,24 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:golden_carrot"
+    }
+  ],
+  "result": {
+    "potion": "minecraft:night_vision"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "minecraft:long_night_vision"
+    }
+  }
+}

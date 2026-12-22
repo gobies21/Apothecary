@@ -8,7 +8,6 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
-@EventBusSubscriber(modid = Apothecary.MOD_ID)
 public class CommonConfig {
     private static final String FILENAME = "apothecary-common.toml";
 
@@ -22,140 +21,121 @@ public class CommonConfig {
     public static ModConfigSpec.ConfigValue<Double> MAX_DAMAGE_RESISTANCE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_IRON_SKIN;
-    public static ModConfigSpec.ConfigValue<String> IRON_SKIN_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> IRON_SKIN_ARMOR_INCREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_BROKEN_ARMOR;
-    public static ModConfigSpec.ConfigValue<String> BROKEN_ARMOR_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> BROKEN_ARMOR_ARMOR_DECREASE;
 
-
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_DIAMOND_SKIN;
-    public static ModConfigSpec.ConfigValue<String> DIAMOND_SKIN_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> DIAMOND_SKIN_ARMOR_INCREASE;
 
-    public static ModConfigSpec.ConfigValue<Boolean> ENABLE_MAGIC_SHIELD;
-    public static ModConfigSpec.ConfigValue<String> MAGIC_SHIELD_INGREDIENT;
-    public static ModConfigSpec.ConfigValue<Integer> MAGIC_SHIELD_INCREASE;
-
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_RUPTURED_ARMOR;
-    public static ModConfigSpec.ConfigValue<String> RUPTURED_ARMOR_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> RUPTURED_ARMOR_ARMOR_DECREASE;
 
+    public static ModConfigSpec.ConfigValue<Boolean> ENABLE_MAGIC_SHIELD;
+    public static ModConfigSpec.ConfigValue<Integer> MAGIC_SHIELD_INCREASE;
+
+    public static ModConfigSpec.ConfigValue<Boolean> ENABLE_SHATTERED_SHIELD;
+    public static ModConfigSpec.ConfigValue<Integer> SHATTERED_SHIELD_DECREASE;
+
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_ARCHERY;
-    public static ModConfigSpec.ConfigValue<String> ARCHERY_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> ARCHERY_DAMAGE_INCREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_QUICK_DRAW;
-    public static ModConfigSpec.ConfigValue<String> QUICK_DRAW_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> QUICK_DRAW_SPEED_INCREASE;
     public static ModConfigSpec.ConfigValue<Double> QUICK_DRAW_VELOCITY_INCREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_MISFIRE;
-    public static ModConfigSpec.ConfigValue<String> MISFIRE_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> MISFIRE_DAMAGE_DECREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_LETHARGY;
-    public static ModConfigSpec.ConfigValue<String> LETHARGY_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> LETHARGY_SPEED_DECREASE;
     public static ModConfigSpec.ConfigValue<Double> LETHARGY_VELOCITY_DECREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_WRATH;
-    public static ModConfigSpec.ConfigValue<String> WRATH_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> WRATH_DAMAGE_INCREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_FRAIL;
-    public static ModConfigSpec.ConfigValue<String> FRAIL_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> FRAIL_DAMAGE_DECREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_FLIGHT;
-    public static ModConfigSpec.ConfigValue<String> FLIGHT_INGREDIENT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_REACH;
-    public static ModConfigSpec.ConfigValue<String> REACH_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> REACH_INCREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_REPAIRING;
-    public static ModConfigSpec.ConfigValue<String> REPAIRING_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> REPAIRING_AMOUNT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_CORROSION;
-    public static ModConfigSpec.ConfigValue<String> CORROSION_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Integer> CORROSION_AMOUNT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_MAGIC_POWER;
-    public static ModConfigSpec.ConfigValue<String> MAGIC_POWER_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> MAGIC_POWER_INCREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_MAGIC_DRAIN;
-    public static ModConfigSpec.ConfigValue<String> MAGIC_DRAIN_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> MAGIC_DRAIN_DECREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_MANA_REGENERATION;
-    public static ModConfigSpec.ConfigValue<String> MANA_REGENERATION_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> MANA_REGENERATION_INCREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_MANA_EXHAUSTION;
-    public static ModConfigSpec.ConfigValue<String> MANA_EXHAUSTION_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> MANA_EXHAUSTION_DECREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_THORNS;
-    public static ModConfigSpec.ConfigValue<String> THORNS_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> THORNS_DAMAGE_REFLECT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_CONFUSION;
-    public static ModConfigSpec.ConfigValue<String> CONFUSION_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> CONFUSION_HEALTH_THRESHOLD;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_PURIFICATION;
-    public static ModConfigSpec.ConfigValue<String> PURIFICATION_INGREDIENT;
     public static ModConfigSpec.ConfigValue<List<? extends String>> PURIFICATION_BLACKLIST_EFFECTS;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_CORRUPTION;
-    public static ModConfigSpec.ConfigValue<String> CORRUPTION_INGREDIENT;
     public static ModConfigSpec.ConfigValue<List<? extends String>> CORRUPTION_BLACKLIST_EFFECTS;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_SHUFFLING;
-    public static ModConfigSpec.ConfigValue<String> SHUFFLING_INGREDIENT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_BURNING;
-    public static ModConfigSpec.ConfigValue<String> BURNING_INGREDIENT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_SHOCKED;
-    public static ModConfigSpec.ConfigValue<String> SHOCKED_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> SHOCKED_SPEED_DECREASE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_LIGHTNING;
-    public static ModConfigSpec.ConfigValue<String> LIGHTNING_INGREDIENT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_SPELUNKER;
-    public static ModConfigSpec.ConfigValue<String> SPELUNKER_INGREDIENT;
+    public static ModConfigSpec.ConfigValue<Integer> SPELUNKER_RADIUS;
     public static ModConfigSpec.ConfigValue<List<? extends String>> SPELUNKER_ORE_LIST;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_EXTENSION;
-    public static ModConfigSpec.ConfigValue<String> EXTENSION_INGREDIENT;
     public static ModConfigSpec.ConfigValue<List<? extends String>> EXTENSION_BLACKLIST_EFFECTS;
     public static ModConfigSpec.ConfigValue<Integer> EXTENSION_CAP;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_REVERSION;
-    public static ModConfigSpec.ConfigValue<String> REVERSION_INGREDIENT;
+
+    public static ModConfigSpec.ConfigValue<Boolean> ENABLE_TELEPORTATION;
+    public static ModConfigSpec.ConfigValue<Double> TELEPORTATION_RADIUS;
+
+    public static ModConfigSpec.ConfigValue<Boolean> ENABLE_LAUNCHING;
+    public static ModConfigSpec.ConfigValue<Double> LAUNCHING_DISTANCE;
+
+    public static ModConfigSpec.ConfigValue<Boolean> ENABLE_BLASTING;
+    public static ModConfigSpec.ConfigValue<Double> BLASTING_POWER;
+    public static ModConfigSpec.ConfigValue<Boolean> BLASTING_FIRE;
+
+    public static ModConfigSpec.ConfigValue<Boolean> ENABLE_STRIDE;
+    public static ModConfigSpec.ConfigValue<Double> STRIDE_STEP_HEIGHT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_HEALTH_BOOST;
-    public static ModConfigSpec.ConfigValue<String> HEALTH_BOOST_INGREDIENT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_LUCK;
-    public static ModConfigSpec.ConfigValue<String> LUCK_INGREDIENT;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_RESISTANCE;
-    public static ModConfigSpec.ConfigValue<String> RESISTANCE_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> RESISTANCE_DAMAGE_RESISTANCE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_VULNERABLE;
-    public static ModConfigSpec.ConfigValue<String> VULNERABLE_INGREDIENT;
     public static ModConfigSpec.ConfigValue<Double> VULNERABLE_DAMAGE_TAKEN;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_WITHER;
-    public static ModConfigSpec.ConfigValue<String> WITHER_INGREDIENT;
 
     public static ModConfigSpec.ConfigValue<Double> JUMP_BOOST_JUMP_HEIGHT;
 
@@ -163,10 +143,19 @@ public class CommonConfig {
 
     public static ModConfigSpec.ConfigValue<Double> MINING_FATIGUE_DIG_SPEED;
 
+    public static ModConfigSpec.ConfigValue<Boolean> BLINDNESS_SCALE;
+    public static ModConfigSpec.ConfigValue<Boolean> BLINDNESS_DRIFT;
+
+    public static ModConfigSpec.ConfigValue<Boolean> NAUSEA_SWAY;
+
+    public static ModConfigSpec.ConfigValue<Boolean> SLOW_FALLING_SPEED_FALL;
+
+    public static ModConfigSpec.ConfigValue<Boolean> NIGHT_VISION_FADE;
 
     // World Events
     public static ModConfigSpec.ConfigValue<Integer> WITCH_POTION_COUNT;
     public static ModConfigSpec.ConfigValue<Integer> WITCH_POTION_COOLDOWN;
+    public static ModConfigSpec.ConfigValue<Integer> WITCH_HEAL_COOLDOWN;
     public static ModConfigSpec.ConfigValue<List<? extends String>> POTION_SELECTOR;
 
     public static ModConfigSpec.ConfigValue<Integer> POTION_STACK_SIZE;
@@ -190,7 +179,7 @@ public class CommonConfig {
 
     static {
         BUILDER.push("General");
-        APOTHECARY_ENABLED = BUILDER.comment("Global toggle to disable this entire mod, client config, stack size, and attributes will still work if this is disabled").define("Apothecary_Enabled", true);
+        APOTHECARY_ENABLED = BUILDER.comment("Global toggle to disable this entire mod, client config, stack size, vanilla options and attributes will still work if this is disabled").define("Apothecary_Enabled", true);
         POTIONS_ENABLED = BUILDER.comment("Global toggle to disable all potions from this mod").define("Potions_Enabled", true);
         ENABLE_WORLD_EVENTS = BUILDER.comment("Enable world events (effects being able to occur in the world outside of potions)").define("World_Events", true);
         POTION_STACK_SIZE = BUILDER.comment("Max stack size of potions").defineInRange("Stack_Size", 1, 1, 64);
@@ -204,201 +193,201 @@ public class CommonConfig {
 
         BUILDER.push("Iron_Skin");
         ENABLE_IRON_SKIN = BUILDER.comment("Enable Iron Skin").define("Enable", true);
-        IRON_SKIN_INGREDIENT = BUILDER.comment("Main ingredient used to brew iron skin potions").define("Ingredient", "minecraft:iron_block");
         IRON_SKIN_ARMOR_INCREASE = BUILDER.comment("Armor points provided by iron skin potions").define("Armor_Increase", 4);
         BUILDER.pop();
 
         BUILDER.push("Broken_Armor");
-        ENABLE_BROKEN_ARMOR = BUILDER.comment("Enable Broken Armor").define("Enable", true);
-        BROKEN_ARMOR_INGREDIENT = BUILDER.comment("Main ingredient used to brew broken armor potions").define("Ingredient", "minecraft:fermented_spider_eye");
+        ENABLE_BROKEN_ARMOR = BUILDER.comment("Enable  Broken Armor").define("Enable", true);
         BROKEN_ARMOR_ARMOR_DECREASE = BUILDER.comment("Armor points decreased by broken armor potions").define("Armor_Decrease", 4);
         BUILDER.pop();
 
         BUILDER.push("Diamond_Skin");
         ENABLE_DIAMOND_SKIN = BUILDER.comment("Enable Diamond Skin").define("Enable", true);
-        DIAMOND_SKIN_INGREDIENT = BUILDER.comment("Main ingredient used to brew diamond skin potions").define("Ingredient", "minecraft:diamond_block");
         DIAMOND_SKIN_ARMOR_INCREASE = BUILDER.comment("Armor toughness points provided by diamond skin potions").define("Armor_Toughness_Increase", 4);
-        BUILDER.pop();
-
-        BUILDER.push("Magic_Shield");
-        ENABLE_MAGIC_SHIELD = BUILDER.comment("Enable Magic Shield").define("Enable", true);
-        MAGIC_SHIELD_INGREDIENT = BUILDER.comment("Main ingredient used to brew magic shield potions").define("Ingredient", "minecraft:lapis_block");
-        MAGIC_SHIELD_INCREASE = BUILDER.comment("Magic shielding points provided by magic shield potions").define("Magic_Shielding_Increase", 2);
         BUILDER.pop();
 
         BUILDER.push("Ruptured_Armor");
         ENABLE_RUPTURED_ARMOR = BUILDER.comment("Enable Ruptured Armor").define("Enable", true);
-        RUPTURED_ARMOR_INGREDIENT = BUILDER.comment("Main ingredient used to brew ruptured armor potions").define("Ingredient", "minecraft:fermented_spider_eye");
         RUPTURED_ARMOR_ARMOR_DECREASE = BUILDER.comment("Armor toughness points decreased by ruptured armor potions").define("Armor_Toughness_Decrease", 4);
+        BUILDER.pop();
+
+        BUILDER.push("Magic_Shield");
+        ENABLE_MAGIC_SHIELD = BUILDER.comment("Enable Magic Shield").define("Enable", true);
+        MAGIC_SHIELD_INCREASE = BUILDER.comment("Magic shielding points provided by magic shield potions").define("Magic_Shielding_Increase", 2);
+        BUILDER.pop();
+
+        BUILDER.push("Shattered_Shield");
+        ENABLE_SHATTERED_SHIELD = BUILDER.comment("Enable Shattered Shield").define("Enable", true);
+        SHATTERED_SHIELD_DECREASE = BUILDER.comment("Magic shielding points provided by shattered shield potions").define("Magic_Shielding_Decrease", 2);
         BUILDER.pop();
 
         BUILDER.push("Archery");
         ENABLE_ARCHERY = BUILDER.comment("Enable Archery").define("Enable", true);
-        ARCHERY_INGREDIENT = BUILDER.comment("Main ingredient used to brew archery potions").define("Ingredient", "minecraft:skeleton_skull");
         ARCHERY_DAMAGE_INCREASE = BUILDER.comment("Damage increase provided by archery potions").define("Damage_Increase", 3);
         BUILDER.pop();
 
         BUILDER.push("Misfire");
         ENABLE_MISFIRE = BUILDER.comment("Enable Misfire").define("Enable", true);
-        MISFIRE_INGREDIENT = BUILDER.comment("Main ingredient used to brew misfire potions").define("Ingredient", "minecraft:fermented_spider_eye");
         MISFIRE_DAMAGE_DECREASE = BUILDER.comment("Damage decrease provided by misfire potions").define("Damage_Decrease", 4);
         BUILDER.pop();
 
         BUILDER.push("Quick_Draw");
         ENABLE_QUICK_DRAW = BUILDER.comment("Enable Quick Draw").define("Enable", true);
-        QUICK_DRAW_INGREDIENT = BUILDER.comment("Main ingredient used to brew quick draw potions").define("Ingredient", "minecraft:wither_skeleton_skull");
         QUICK_DRAW_SPEED_INCREASE = BUILDER.comment("Draw speed increase provided by quick draw potions").define("Draw_Speed_Increase", 0.1);
         QUICK_DRAW_VELOCITY_INCREASE = BUILDER.comment("Projectile velocity increase provided by quick draw potions").define("Projectile_Velocity_Increase", 0.05);
         BUILDER.pop();
 
         BUILDER.push("Lethargy");
         ENABLE_LETHARGY = BUILDER.comment("Enable Lethargy").define("Enable", true);
-        LETHARGY_INGREDIENT = BUILDER.comment("Main ingredient used to brew lethargy potions").define("Ingredient", "minecraft:fermented_spider_eye");
         LETHARGY_SPEED_DECREASE = BUILDER.comment("Draw speed increase provided by lethargy potions").define("Draw_Speed_Decrease", 0.1);
         LETHARGY_VELOCITY_DECREASE = BUILDER.comment("Projectile velocity increase provided by lethargy potions").define("Projectile_Velocity_Decrease", 0.05);
         BUILDER.pop();
 
         BUILDER.push("Wrath");
         ENABLE_WRATH = BUILDER.comment("Enable Wrath").define("Enable", true);
-        WRATH_INGREDIENT = BUILDER.comment("Main ingredient used to brew wrath potions").define("Ingredient", "minecraft:crimson_fungus");
         WRATH_DAMAGE_INCREASE = BUILDER.comment("Damage increase provided by wrath potions in percentage").define("Damage_Increase", 0.10);
         BUILDER.pop();
 
         BUILDER.push("Frail");
         ENABLE_FRAIL = BUILDER.comment("Enable Frail").define("Enable", true);
-        FRAIL_INGREDIENT = BUILDER.comment("Main ingredient used to brew frail potions").define("Ingredient", "minecraft:fermented_spider_eye");
         FRAIL_DAMAGE_DECREASE = BUILDER.comment("Damage decrease provided by frail potions in percentage").define("Damage_Decrease", 0.10);
         BUILDER.pop();
 
         BUILDER.push("Vulnerable");
         ENABLE_VULNERABLE = BUILDER.comment("Enable Vulnerable").define("Enable", true);
-        VULNERABLE_INGREDIENT = BUILDER.comment("Main ingredient used to brew vulnerable potions").define("Ingredient", "minecraft:fermented_spider_eye");
         VULNERABLE_DAMAGE_TAKEN = BUILDER.comment("Decreased damage resistance provided by vulnerable potions in percentage").define("Damage_Resistance", 0.20);
         BUILDER.pop();
 
         BUILDER.push("Flight");
         ENABLE_FLIGHT = BUILDER.comment("Enable Flight").define("Enable", true);
-        FLIGHT_INGREDIENT = BUILDER.comment("Main ingredient used to brew flight potions").define("Ingredient", "minecraft:dragon_head");
         BUILDER.pop();
 
         BUILDER.push("Reach");
         ENABLE_REACH = BUILDER.comment("Enable Reach").define("Enable", true);
-        REACH_INGREDIENT = BUILDER.comment("Main ingredient used to brew reach potions").define("Ingredient", "minecraft:end_rod");
         REACH_INCREASE = BUILDER.comment("Reach distance increased by reach potions").define("Reach_Increase", 1);
         BUILDER.pop();
 
         BUILDER.push("Repairing");
         ENABLE_REPAIRING = BUILDER.comment("Enable Repairing").define("Enable", true);
-        REPAIRING_INGREDIENT = BUILDER.comment("Main ingredient used to brew repairing potions").define("Ingredient", "minecraft:anvil");
         REPAIRING_AMOUNT = BUILDER.comment("Repair amount provided by repairing potions").define("Repair_Amount", 1);
         BUILDER.pop();
 
         BUILDER.push("Corrosion");
         ENABLE_CORROSION = BUILDER.comment("Enable Corrosion").define("Enable", true);
-        CORROSION_INGREDIENT = BUILDER.comment("Main ingredient used to brew corrosion potions").define("Ingredient", "minecraft:fermented_spider_eye");
         CORROSION_AMOUNT = BUILDER.comment("Corrosion amount provided by corrosion potions").define("Corrosion_Amount", 1);
         BUILDER.pop();
 
         BUILDER.push("Magic_Power");
-        ENABLE_MAGIC_POWER = BUILDER.comment("Enable Magic power").define("Enable", true);
-        MAGIC_POWER_INGREDIENT = BUILDER.comment("Main ingredient used to brew magic power potions").define("Ingredient", "minecraft:lapis_lazuli");
+        ENABLE_MAGIC_POWER = BUILDER.comment("Enable Magic Power").define("Enable", true);
         MAGIC_POWER_INCREASE = BUILDER.comment("Damage increase provided by magic power potions in percentage").define("Magic_Power_Increase", 0.1);
         BUILDER.pop();
 
         BUILDER.push("Magic_Drain");
-        ENABLE_MAGIC_DRAIN = BUILDER.comment("Enable Magic drain").define("Enable", true);
-        MAGIC_DRAIN_INGREDIENT = BUILDER.comment("Main ingredient used to brew magic drain potions").define("Ingredient", "minecraft:fermented_spider_eye");
+        ENABLE_MAGIC_DRAIN = BUILDER.comment("Enable Magic Drain").define("Enable", true);
         MAGIC_DRAIN_DECREASE = BUILDER.comment("Damage decrease provided by magic drain potions in percentage").define("Magic_Drain_Increase", 0.1);
         BUILDER.pop();
 
         BUILDER.push("Mana_Regeneration");
         ENABLE_MANA_REGENERATION = BUILDER.comment("Enable Mana Regeneration").define("Enable", true);
-        MANA_REGENERATION_INGREDIENT = BUILDER.comment("Main ingredient used to brew mana regeneration potions").define("Ingredient", "irons_spellbooks:arcane_essence");
         MANA_REGENERATION_INCREASE = BUILDER.comment("Mana regeneration increase provided by mana regeneration potions in percentage").define("Mana_Regeneration_Increase", 0.20);
         BUILDER.pop();
 
         BUILDER.push("Mana_Exhaustion");
         ENABLE_MANA_EXHAUSTION = BUILDER.comment("Enable Mana Exhaustion").define("Enable", true);
-        MANA_EXHAUSTION_INGREDIENT = BUILDER.comment("Main ingredient used to brew mana exhaustion potions").define("Ingredient", "irons_spellbooks:arcane_essence");
         MANA_EXHAUSTION_DECREASE = BUILDER.comment("Mana regeneration decrease provided by mana exhaustion potions in percentage").define("Mana_Regeneration_Decrease", 0.20);
         BUILDER.pop();
 
         BUILDER.push("Thorns");
-        ENABLE_THORNS = BUILDER.comment("Enable Thorns Potion").define("Enable", true);
-        THORNS_INGREDIENT = BUILDER.comment("Main ingredient used to brew thorns potions").define("Ingredient", "minecraft:cactus");
+        ENABLE_THORNS = BUILDER.comment("Enable Thorns").define("Enable", true);
         THORNS_DAMAGE_REFLECT = BUILDER.comment("Damage reflected by thorns potions in percentage").define("Damage_Reflected", 0.20);
         BUILDER.pop();
 
         BUILDER.push("Confusion");
         ENABLE_CONFUSION = BUILDER.comment("Enable Confusion").define("Enable", true);
-        CONFUSION_INGREDIENT = BUILDER.comment("Main ingredient used to brew thorns potions").define("Ingredient", "minecraft:sniffer_egg");
         CONFUSION_HEALTH_THRESHOLD = BUILDER.comment("Max health a mob can have to be able to get confused, any value under this allows confusion").define("Confusion_Health_Threshold", 50.0);
         BUILDER.pop();
 
         BUILDER.push("Purification");
         ENABLE_PURIFICATION = BUILDER.comment("Enable Purification").define("Enable", true);
-        PURIFICATION_INGREDIENT = BUILDER.comment("Main ingredient used to brew purification potions").define("Ingredient", "minecraft:heart_of_the_sea");
         PURIFICATION_BLACKLIST_EFFECTS = BUILDER.comment("List of effects to blacklist being immune to from the purification effect (e.g., minecraft:poison, minecraft:slowness etc)").defineList("Purification_Blacklist_Effects", List.of(), s -> s instanceof String);
         BUILDER.pop();
 
         BUILDER.push("Corruption");
         ENABLE_CORRUPTION = BUILDER.comment("Enable Corruption").define("Enable", true);
-        CORRUPTION_INGREDIENT = BUILDER.comment("Main ingredient used to brew corruption potions").define("Ingredient", "minecraft:fermented_spider_eye");
         CORRUPTION_BLACKLIST_EFFECTS = BUILDER.comment("List of effects to blacklist being immune to from the corruption effect (e.g., minecraft:strength, minecraft:speed etc)").defineList("Corruption_Blacklist_Effects", List.of(), s -> s instanceof String);
         BUILDER.pop();
 
         BUILDER.push("Shuffling");
         ENABLE_SHUFFLING = BUILDER.comment("Enable Shuffling").define("Enable", true);
-        SHUFFLING_INGREDIENT = BUILDER.comment("Main ingredient used to brew shuffling potions").define("Ingredient", "minecraft:trapped_chest");
         BUILDER.pop();
 
         BUILDER.push("Burning");
         ENABLE_BURNING = BUILDER.comment("Enable Burning").define("Enable", true);
-        BURNING_INGREDIENT = BUILDER.comment("Main ingredient used to brew burning potions").define("Ingredient", "minecraft:magma_block");
         BUILDER.pop();
 
         BUILDER.push("Shocked");
         ENABLE_SHOCKED = BUILDER.comment("Enable Shocked").define("Enable", true);
-        SHOCKED_INGREDIENT = BUILDER.comment("Main ingredient used to brew shocked potions").define("Ingredient", "minecraft:copper_block");
         SHOCKED_SPEED_DECREASE = BUILDER.comment("Amount of movement speed reduction for the shocked effect").define("Shocked_Speed_Decrease", 0.5);
         BUILDER.pop();
 
         BUILDER.push("Lightning");
         ENABLE_LIGHTNING = BUILDER.comment("Enable Lightning").define("Enable", true);
-        LIGHTNING_INGREDIENT = BUILDER.comment("Main ingredient used to brew lightning potions").define("Ingredient", "minecraft:lightning_rod");
         BUILDER.pop();
 
         BUILDER.push("Spelunker");
         ENABLE_SPELUNKER = BUILDER.comment("Enable Spelunker").define("Enable", true);
-        SPELUNKER_INGREDIENT = BUILDER.comment("Main ingredient used to brew spelunker potions").define("Ingredient", "minecraft:raw_gold_block");
+        SPELUNKER_RADIUS = BUILDER.comment("Radius in which ores are detected per level").defineInRange("Radius", 3, 0, 8);
         SPELUNKER_ORE_LIST = BUILDER.comment("List of ores that the spelunker effect can detect (e.g., minecraft:iron_ore, minecraft:gold_ore etc)").defineList("Spelunker_Ore_List", List.of(), s -> s instanceof String);
         BUILDER.pop();
 
         BUILDER.push("Extension");
         ENABLE_EXTENSION = BUILDER.comment("Enable Extension").define("Enable", true);
-        EXTENSION_INGREDIENT = BUILDER.comment("Main ingredient used to brew extension potions").define("Ingredient", "minecraft:pitcher_pod");
         EXTENSION_BLACKLIST_EFFECTS = BUILDER.comment("List of effects to blacklist being extended from the extension effect (e.g., minecraft:jump_boost, minecraft:water_breathing etc)").defineList("Extension_Blacklist_Effects", List.of(), s -> s instanceof String);
         EXTENSION_CAP = BUILDER.comment("Max duration cap for the extension effect to increase in seconds").define("Extension_Cap", 600);
         BUILDER.pop();
 
         BUILDER.push("Reversion");
         ENABLE_REVERSION = BUILDER.comment("Enable Reversion").define("Enable", true);
-        REVERSION_INGREDIENT = BUILDER.comment("Main ingredient used to brew reversion potions").define("Ingredient", "minecraft:fermented_spider_eye");
         BUILDER.pop();
 
+        BUILDER.push("Teleportation");
+        ENABLE_TELEPORTATION = BUILDER.comment("Enable Teleportation").define("Enable", true);
+        TELEPORTATION_RADIUS = BUILDER.comment("Max radius teleportation potions can reach (e.g., 16 = 32x32 radius)").define("Radius", 16.0);
+        BUILDER.pop();
+
+        BUILDER.push("Launching");
+        ENABLE_LAUNCHING = BUILDER.comment("Enable Launching").define("Enable", true);
+        LAUNCHING_DISTANCE = BUILDER.comment("Distance that launching will send the target into the air").define("Distance", 5.0);
+        BUILDER.pop();
+
+        BUILDER.push("Blasting");
+        ENABLE_BLASTING = BUILDER.comment("Enable Blasting").define("Enable", true);
+        BLASTING_POWER = BUILDER.comment("Explosion power of blasting potions").define("Power", 0.25);
+        BLASTING_FIRE = BUILDER.comment("Does blasting spread fire").define("Fire", false);
+        BUILDER.pop();
+
+        BUILDER.push("Stride");
+        ENABLE_STRIDE = BUILDER.comment("Enable Stride").define("Enable", true);
+        STRIDE_STEP_HEIGHT = BUILDER.comment("Step height addition of stride potions").define("Step_Height", 0.5);
+        BUILDER.pop();
+
+        //
+        BUILDER.pop();
+        //
+
+        //
+        BUILDER.push("Vanilla");
+        //
         BUILDER.push("Health_Boost");
-        ENABLE_HEALTH_BOOST = BUILDER.comment("Enable Health Boost").define("Enable", true);
-        HEALTH_BOOST_INGREDIENT = BUILDER.comment("Main ingredient used to brew health boost potions").define("Ingredient", "minecraft:golden_apple");
+        ENABLE_HEALTH_BOOST = BUILDER.comment("Enable the Health Boost potion recipe").define("Enable", true);
         BUILDER.pop();
 
         BUILDER.push("Luck");
-        ENABLE_LUCK = BUILDER.comment("Enable Luck").define("Enable", true);
-        LUCK_INGREDIENT = BUILDER.comment("Main ingredient used to brew luck potions").define("Ingredient", "minecraft:emerald_block");
+        ENABLE_LUCK = BUILDER.comment("Enable the Luck potion recipe").define("Enable", true);
         BUILDER.pop();
 
         BUILDER.push("Resistance");
-        ENABLE_RESISTANCE = BUILDER.comment("Enable Resistance").define("Enable", true);
-        RESISTANCE_INGREDIENT = BUILDER.comment("Main ingredient used to brew resistance potions").define("Ingredient", "minecraft:warped_fungus");
+        ENABLE_RESISTANCE = BUILDER.comment("Enable the Resistance potion recipe").define("Enable", true);
         RESISTANCE_DAMAGE_RESISTANCE = BUILDER.comment("Increased damage resistance provided by resistance potions in percentage").define("Damage_Resistance", 0.20);
         BUILDER.pop();
 
@@ -414,9 +403,25 @@ public class CommonConfig {
         MINING_FATIGUE_DIG_SPEED = BUILDER.comment("Decreased digging speed in percentage").define("Dig_Speed", 0.25);
         BUILDER.pop();
 
+        BUILDER.push("Blindness");
+        BLINDNESS_SCALE = BUILDER.comment("Enable black fog scaling with amplifier").define("Scale", true);
+        BLINDNESS_DRIFT = BUILDER.comment("Enable blindness causing slight drift when moving").define("Drift", true);
+        BUILDER.pop();
+
+        BUILDER.push("Nausea");
+        NAUSEA_SWAY = BUILDER.comment("Enable nausea causing a drunk-like sway when moving").define("Sway", true);
+        BUILDER.pop();
+
+        BUILDER.push("Slow_Falling");
+        SLOW_FALLING_SPEED_FALL = BUILDER.comment("Enable crouching with slow falling speeding up falling speed (still negates fall damage)").define("Speed_Fall", true);
+        BUILDER.pop();
+
+        BUILDER.push("Night_Vision");
+        NIGHT_VISION_FADE = BUILDER.comment("Enable night vision fading instead of flickering at low durations").define("Fade", true);
+        BUILDER.pop();
+
         BUILDER.push("Wither");
-        ENABLE_WITHER = BUILDER.comment("Enable the wither potion recipe").define("Enable", true);
-        WITHER_INGREDIENT = BUILDER.comment("Main ingredient used to brew wither potions").define("Ingredient", "minecraft:wither_rose");
+        ENABLE_WITHER = BUILDER.comment("Enable Wither").define("Enable", true);
         BUILDER.pop();
 
         //
@@ -426,16 +431,20 @@ public class CommonConfig {
         BUILDER.push("World_Events");
         WITCH_POTION_COUNT = BUILDER.comment("Amount of apothecary potions witches can throw before they default back to vanilla potions.").define("Witch_Potion_Count", 1);
         WITCH_POTION_COOLDOWN = BUILDER.comment("Cooldown for witches to be able to throw apothecary potions again after the potion count has been reached in seconds").define("Witch_Potion_Cooldown", 5);
-        POTION_SELECTOR = BUILDER.comment("A list of potions witches can throw with formatting as 'modid:potion_id,weight'.", "Lower weights means rarer potions while higher weights means more common potions, supports modded potions").defineListAllowEmpty("configurable_potions", List.of(
-                "apothecary:vulnerable, 10",
-                "apothecary:burning, 10",
-                "apothecary:lightning, 10",
-                "apothecary:wither, 10",
-                "apothecary:corruption, 10",
-                "apothecary:corrosion, 10",
-                "apothecary:confusion, 10",
-                "apothecary:feeble, 15",
-                "apothecary:shuffling, 5"
+        WITCH_HEAL_COOLDOWN = BUILDER.comment("Cooldown for witches to be able to drink healing potions in seconds").define("Witch_Heal_Cooldown", 10);
+        POTION_SELECTOR = BUILDER.comment("A list of potions witches can throw with formatting as 'modid:potion_id,amplifier,weight'.", "Lower weights means rarer potions while higher weights means more common potions, supports modded potions").defineListAllowEmpty("Witch_Potion_List", List.of(
+                "apothecary:frail, 0, 15",
+                "apothecary:vulnerable, 0, 10",
+                "apothecary:burning, 0, 10",
+                "apothecary:lightning, 0, 10",
+                "apothecary:wither, 0, 10",
+                "apothecary:corruption, 0, 10",
+                "apothecary:corrosion, 0, 10",
+                "apothecary:launch, 1, 10",
+                "apothecary:blasting, 1, 10",
+                "apothecary:confusion, 1, 8",
+                "apothecary:shuffling, 0, 5",
+                "apothecary:teleportation, 0, 1"
         ), o -> o instanceof String && ((String) o).contains(","));
 
         BUILDER.push("Potion_Sickness");

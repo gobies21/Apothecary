@@ -2,7 +2,7 @@ package net.gobies.apothecary.effect;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,7 +14,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 import java.util.concurrent.ThreadLocalRandom;
 
-public class Shuffling extends MobEffect {
+public class Shuffling extends InstantenousMobEffect {
     public Shuffling(MobEffectCategory category, int color) {
         super(category, color);
     }
@@ -23,11 +23,6 @@ public class Shuffling extends MobEffect {
         if (entity instanceof ServerPlayer player) {
             shufflePlayerInventory(player);
         }
-        return true;
-    }
-
-    @Override
-    public boolean isInstantenous() {
         return true;
     }
 

@@ -1,0 +1,24 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:pufferfish"
+    }
+  ],
+  "result": {
+    "potion": "minecraft:water_breathing"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "minecraft:long_water_breathing"
+    }
+  }
+}

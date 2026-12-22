@@ -4,6 +4,7 @@ import net.gobies.apothecary.init.AEffects;
 import net.minecraft.core.Holder;
 import net.minecraft.network.protocol.game.ClientboundUpdateMobEffectPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -15,7 +16,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Reversion extends MobEffect {
+public class Reversion extends InstantenousMobEffect {
     public Reversion(MobEffectCategory category, int color) {
         super(category, color);
     }
@@ -28,11 +29,6 @@ public class Reversion extends MobEffect {
                 entity.removeEffect(AEffects.Reversion);
             }
         }
-        return true;
-    }
-
-    @Override
-    public boolean isInstantenous() {
         return true;
     }
 

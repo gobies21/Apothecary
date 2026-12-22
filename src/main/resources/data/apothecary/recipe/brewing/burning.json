@@ -1,0 +1,34 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:magma_block"
+    }
+  ],
+  "result": {
+    "potion": "apothecary:burning"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:long_burning"
+    }
+  },
+  "strong": {
+    "ingredients": [
+      {
+        "item": "minecraft:glowstone_dust"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:strong_burning"
+    }
+  }
+}

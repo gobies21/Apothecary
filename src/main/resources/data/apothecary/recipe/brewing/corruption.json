@@ -1,0 +1,14 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "apothecary:purification"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ],
+  "result": {
+    "potion": "apothecary:corruption"
+  }
+}

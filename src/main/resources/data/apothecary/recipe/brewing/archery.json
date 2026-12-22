@@ -1,0 +1,39 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    [
+      {
+        "item": "minecraft:skeleton_skull"
+      },
+      {
+        "item": "minecraft:wither_skeleton_skull"
+      }
+    ]
+  ],
+  "result": {
+    "potion": "apothecary:archery"
+  },
+  "long": {
+    "ingredients": [
+      {
+        "item": "minecraft:redstone"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:long_archery"
+    }
+  },
+  "strong": {
+    "ingredients": [
+      {
+        "item": "minecraft:glowstone_dust"
+      }
+    ],
+    "result": {
+      "potion": "apothecary:strong_archery"
+    }
+  }
+}

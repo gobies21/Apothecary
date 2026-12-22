@@ -1,0 +1,24 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:awkward"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:glistering_melon_slice"
+    }
+  ],
+  "result": {
+    "potion": "minecraft:healing"
+  },
+  "strong": {
+    "ingredients": [
+      {
+        "item": "minecraft:glowstone_dust"
+      }
+    ],
+    "result": {
+      "potion": "minecraft:strong_healing"
+    }
+  }
+}

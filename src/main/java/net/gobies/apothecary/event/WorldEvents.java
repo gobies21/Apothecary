@@ -2,7 +2,11 @@ package net.gobies.apothecary.event;
 
 import net.gobies.apothecary.config.CommonConfig;
 import net.gobies.apothecary.init.AEffects;
+import net.gobies.apothecary.network.DamageNumberPacket;
+import net.gobies.apothecary.network.PacketHandler;
 import net.gobies.apothecary.util.DurationUtils;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -13,9 +17,13 @@ import net.minecraft.world.entity.monster.Illusioner;
 import net.minecraft.world.entity.monster.piglin.PiglinBrute;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.item.ProjectileWeaponItem;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.living.LivingHealEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.CriticalHitEvent;
 
 public class WorldEvents {
 
@@ -27,8 +35,8 @@ public class WorldEvents {
     public void onLivingHurt(LivingIncomingDamageEvent event) {
         if (!CommonConfig.APOTHECARY_ENABLED.get()) return;
         if (event.isCanceled()) return;
-        LivingEntity entity = event.getEntity();
-        Entity mob = event.getSource().getEntity();
+        LivingEntity livingEntity = event.getEntity();
+        Entity entity = event.getSource().getEntity();
         if (CommonConfig.ENABLE_WORLD_EVENTS.get()) {
             float damageAmount = event.getAmount();
             int randomMediumDuration = DurationUtils.getRandomMediumDuration();
@@ -36,63 +44,109 @@ public class WorldEvents {
             int randomVeryShortDuration = DurationUtils.getRandomVeryShortDuration();
             int randomLongDuration = DurationUtils.getRandomLongDuration();
             int baseAmplifier = 0;
-            int rangedAmplifier = entity.getRandom().nextFloat() < 0.75 ? 0 : 1;
-            MobEffectInstance currentEffect = entity.getEffect(AEffects.BrokenArmor);
+            int rangedAmplifier = livingEntity.getRandom().nextFloat() < 0.75 ? 0 : 1;
+            MobEffectInstance currentEffect = livingEntity.getEffect(AEffects.BrokenArmor);
             int newAmplifier = (currentEffect != null) ? Math.min(currentEffect.getAmplifier() + 1, 4) : 0;
             if (event.getSource().is(DamageTypes.EXPLOSION) || event.getSource().is(DamageTypes.PLAYER_EXPLOSION)) {
-                if (entity.getArmorValue() > 0) {
-                    if (entity.getRandom().nextFloat() < 0.4) {
-                        entity.addEffect(new MobEffectInstance(AEffects.BrokenArmor, randomLongDuration, newAmplifier));
+                if (CommonConfig.ENABLE_BROKEN_ARMOR.get()) {
+                    if (livingEntity.getArmorValue() > 0) {
+                        if (livingEntity.getRandom().nextFloat() < 0.4) {
+                            livingEntity.addEffect(new MobEffectInstance(AEffects.BrokenArmor, randomLongDuration, newAmplifier));
 
+                        }
                     }
-                    if (damageAmount > 10.0) {
-                        currentEffect = entity.getEffect(AEffects.RupturedArmor);
-                        newAmplifier = (currentEffect != null) ? Math.min(currentEffect.getAmplifier() + 1, 2) : 0;
-                        if (entity.getRandom().nextFloat() < 0.1) {
-                            entity.addEffect(new MobEffectInstance(AEffects.RupturedArmor, randomMediumDuration, newAmplifier));
+                    if (CommonConfig.ENABLE_RUPTURED_ARMOR.get()) {
+                        if (damageAmount > 10.0) {
+                            currentEffect = livingEntity.getEffect(AEffects.RupturedArmor);
+                            newAmplifier = (currentEffect != null) ? Math.min(currentEffect.getAmplifier() + 1, 2) : 0;
+                            if (livingEntity.getRandom().nextFloat() < 0.1) {
+                                livingEntity.addEffect(new MobEffectInstance(AEffects.RupturedArmor, randomMediumDuration, newAmplifier));
+                            }
                         }
                     }
                 }
             }
 
-            if (event.getSource().is(DamageTypes.LIGHTNING_BOLT)) {
-                entity.addEffect(new MobEffectInstance(AEffects.Shocked, randomVeryShortDuration, rangedAmplifier));
-            }
-
-            if (mob instanceof Mob && ((Mob) mob).isAggressive()) {
-                currentEffect = entity.getEffect(AEffects.Frail);
-                newAmplifier = (currentEffect != null) ? Math.min(currentEffect.getAmplifier() + 1, 2) : 0;
-                if (entity.getRandom().nextFloat() < 0.05) {
-                    entity.addEffect(new MobEffectInstance(AEffects.Frail, randomMediumDuration, newAmplifier));
+            if (CommonConfig.ENABLE_SHOCKED.get()) {
+                if (event.getSource().is(DamageTypes.LIGHTNING_BOLT)) {
+                    livingEntity.addEffect(new MobEffectInstance(AEffects.Shocked, randomVeryShortDuration, rangedAmplifier));
                 }
             }
 
-            if (mob instanceof PiglinBrute) {
-                currentEffect = entity.getEffect(AEffects.RupturedArmor);
-                newAmplifier = (currentEffect != null) ? Math.min(currentEffect.getAmplifier() + 1, 2) : 0;
-                if (entity.getArmorValue() > 0) {
-                    entity.addEffect(new MobEffectInstance(AEffects.RupturedArmor, randomShortDuration, newAmplifier));
-                }
-            }
-
-            if (mob instanceof Blaze) {
-                if (entity.getRandom().nextFloat() < 0.25) {
-                    entity.addEffect(new MobEffectInstance(AEffects.Burning, randomShortDuration, baseAmplifier));
-                }
-            }
-
-            if (mob instanceof Illusioner) {
-                if (entity.getRandom().nextFloat() < 0.1) {
-                    entity.addEffect(new MobEffectInstance(AEffects.Confusion, randomShortDuration, baseAmplifier));
-                }
-            }
-            if (event.getSource().is(DamageTypes.ARROW) || event.getSource().getDirectEntity() instanceof AbstractArrow) {
-                if (entity.isUsingItem() && (entity.getUseItem().getItem() instanceof ProjectileWeaponItem)) {
-                    if (entity.getRandom().nextFloat() < 0.1) {
-                        entity.addEffect(new MobEffectInstance(AEffects.Lethargy, DurationUtils.getRandomShortDuration(), 0));
+            if (CommonConfig.ENABLE_FRAIL.get()) {
+                if (entity instanceof Mob && ((Mob) entity).isAggressive()) {
+                    currentEffect = livingEntity.getEffect(AEffects.Frail);
+                    newAmplifier = (currentEffect != null) ? Math.min(currentEffect.getAmplifier() + 1, 2) : 0;
+                    if (livingEntity.getRandom().nextFloat() < 0.05) {
+                        livingEntity.addEffect(new MobEffectInstance(AEffects.Frail, randomMediumDuration, newAmplifier));
                     }
                 }
             }
+
+            if (CommonConfig.ENABLE_RUPTURED_ARMOR.get()) {
+                if (entity instanceof PiglinBrute) {
+                    currentEffect = livingEntity.getEffect(AEffects.RupturedArmor);
+                    newAmplifier = (currentEffect != null) ? Math.min(currentEffect.getAmplifier() + 1, 2) : 0;
+                    if (livingEntity.getArmorValue() > 0) {
+                        livingEntity.addEffect(new MobEffectInstance(AEffects.RupturedArmor, randomShortDuration, newAmplifier));
+                    }
+                }
+            }
+
+            if (CommonConfig.ENABLE_BURNING.get()) {
+                if (entity instanceof Blaze) {
+                    if (livingEntity.getRandom().nextFloat() < 0.25) {
+                        livingEntity.addEffect(new MobEffectInstance(AEffects.Burning, randomShortDuration, baseAmplifier));
+                    }
+                }
+            }
+
+            if (CommonConfig.ENABLE_CONFUSION.get()) {
+                if (entity instanceof Illusioner) {
+                    if (livingEntity.getRandom().nextFloat() < 0.1) {
+                        livingEntity.addEffect(new MobEffectInstance(AEffects.Confusion, randomShortDuration, baseAmplifier));
+                    }
+                }
+            }
+            if (CommonConfig.ENABLE_LETHARGY.get()) {
+                if (event.getSource().is(DamageTypes.ARROW) || event.getSource().getDirectEntity() instanceof AbstractArrow) {
+                    if (livingEntity.isUsingItem() && (livingEntity.getUseItem().getItem() instanceof ProjectileWeaponItem)) {
+                        if (livingEntity.getRandom().nextFloat() < 0.1) {
+                            livingEntity.addEffect(new MobEffectInstance(AEffects.Lethargy, DurationUtils.getRandomShortDuration(), 0));
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private static int critTargetId = -1;
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onCrit(CriticalHitEvent event) {
+        if (event.getEntity().level().isClientSide()) return;
+        critTargetId = event.isCriticalHit() ? event.getTarget().getId() : -1;
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onDamage(LivingDamageEvent.Post event) {
+        LivingEntity entity = event.getEntity();
+        if (!(entity.level() instanceof ServerLevel level)) return;
+
+        boolean crit = entity.getId() == critTargetId;
+        critTargetId = -1;
+
+        if (event.getNewDamage() > 0.05F) {
+            int type = crit ? -2 : level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE).getId(event.getSource().type());
+            PacketHandler.sendNear(new DamageNumberPacket(entity.getId(), event.getNewDamage(), type), level, entity.getX(), entity.getY(), entity.getZ(), 24.0);
+        }
+    }
+
+    @SubscribeEvent(priority = EventPriority.NORMAL)
+    public void onHeal(LivingHealEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (entity.level() instanceof ServerLevel level && event.getAmount() > 0.05F && entity.getHealth() < entity.getMaxHealth()) {
+            PacketHandler.sendNear(new DamageNumberPacket(entity.getId(), event.getAmount(), -1), level, entity.getX(), entity.getY(), entity.getZ(), 24.0);
         }
     }
 }

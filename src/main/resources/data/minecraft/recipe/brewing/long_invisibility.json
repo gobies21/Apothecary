@@ -1,0 +1,14 @@
+{
+  "type": "apothecary:brewing",
+  "base": {
+    "potion": "minecraft:long_night_vision"
+  },
+  "ingredients": [
+    {
+      "item": "minecraft:fermented_spider_eye"
+    }
+  ],
+  "result": {
+    "potion": "minecraft:long_invisibility"
+  }
+}

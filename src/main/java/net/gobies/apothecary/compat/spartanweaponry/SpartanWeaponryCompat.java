@@ -1,40 +1,25 @@
 package net.gobies.apothecary.compat.spartanweaponry;
 
-import net.gobies.apothecary.config.CommonConfig;
-import net.gobies.apothecary.init.AEffects;
-import net.minecraft.world.entity.LivingEntity;
-import net.neoforged.neoforge.common.NeoForge;
-
-import java.util.Objects;
+import net.gobies.apothecary.util.AUtils;
+import net.gobies.apothecary.util.ModLoadedUtil;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.alchemy.Potion;
+import net.minecraft.world.item.component.CustomData;
 
 public class SpartanWeaponryCompat {
 
-    public static void loadCompat() {
-        NeoForge.EVENT_BUS.register(new SpartanWeaponryCompat());
-    }
 
-    /*
-
-    @SubscribeEvent
-    public void onLivingHurt(LivingHurtEvent event) {
-        if (event.getSource().getEntity() instanceof LivingEntity attacker) {
-            if (event.getSource().is(ModDamageTypes.KEY_ARMOR_PIERCING_BOLT)) {
-                if (attacker.hasEffect(AEffects.Archery.get())) {
-                    int amplifier = Objects.requireNonNull(attacker.getEffect(AEffects.Archery.get())).getAmplifier();
-                    int increasedDamage = (int) (event.getAmount() + CommonConfig.ARCHERY_DAMAGE_INCREASE.get() * (amplifier + 1));
-                    event.setAmount(increasedDamage);
-                }
-                if (attacker.hasEffect(AEffects.Misfire.get())) {
-                    int amplifier = Objects.requireNonNull(attacker.getEffect(AEffects.Misfire.get())).getAmplifier();
-                    int reducedDamage = (int) (event.getAmount() - CommonConfig.MISFIRE_DAMAGE_DECREASE.get() * (amplifier + 1));
-                    if (reducedDamage < 1) {
-                        reducedDamage = 1;
-                    }
-                    event.setAmount(reducedDamage);
-                }
-            }
+    public static boolean isOilDisabled(ItemStack stack) {
+        if (!stack.has(DataComponents.CUSTOM_DATA)) return false;
+        Potion potion = null;
+        if (ModLoadedUtil.isSpartanWeaponryLoaded()) {
+            CompoundTag tag = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+            potion = BuiltInRegistries.POTION.get(ResourceLocation.tryParse(tag.getCompound("Oil").getString("Potion")));
         }
+        return potion != null && AUtils.isPotionDisabled(potion);
     }
-
-     */
 }

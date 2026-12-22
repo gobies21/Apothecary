@@ -9,12 +9,19 @@
     "LivingEntityMixin",
     "MobEffectMixin",
     "PlayerMixin",
+    "PotionBrewingMixin",
     "ResistanceMixin",
+    "ServerItemCooldownsMixin",
+    "TargetingConditionsMixin",
     "WitchMixin",
     "apothic.ResistanceCompatMixin"
   ],
   "injectors": {
     "defaultRequire": 1
   },
-  "minVersion": "0.8"
+  "minVersion": "0.8",
+  "client": [
+    "GameRendererMixin",
+    "LocalPlayerMixin"
+  ]
 }

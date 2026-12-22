@@ -3,6 +3,7 @@ package net.gobies.apothecary.effect;
 import net.gobies.apothecary.init.AEffects;
 import net.gobies.apothecary.util.BlacklistedEffects;
 import net.minecraft.core.Holder;
+import net.minecraft.world.effect.InstantenousMobEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -14,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Corruption extends MobEffect {
+public class Corruption extends InstantenousMobEffect {
     public Corruption(MobEffectCategory category, int color) {
         super(category, color);
     }
@@ -26,11 +27,6 @@ public class Corruption extends MobEffect {
                 .filter(effectInstance -> effectInstance.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL)
                 .filter(effectInstance -> BlacklistedEffects.isBeneficialEffectBlacklisted(effectInstance.getEffect().value()))
                 .forEach(effectInstance -> livingEntity.removeEffect(effectInstance.getEffect()));
-        return true;
-    }
-
-    @Override
-    public boolean isInstantenous() {
         return true;
     }
 

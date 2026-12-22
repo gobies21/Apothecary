@@ -1,10 +1,12 @@
 package net.gobies.apothecary.event;
+
 import net.gobies.apothecary.config.CommonConfig;
+import net.gobies.apothecary.effect.Blasting;
+import net.gobies.apothecary.effect.Lightning;
 import net.gobies.apothecary.effect.PotionSickness;
 import net.gobies.apothecary.init.AEffects;
 import net.gobies.apothecary.util.BlacklistedEffects;
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.Input;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
@@ -14,17 +16,20 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.projectile.ThrownPotion;
 import net.minecraft.world.item.Items;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.world.item.alchemy.PotionContents;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.MovementInputUpdateEvent;
 import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.entity.ProjectileImpactEvent;
 import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
-import net.neoforged.neoforge.event.tick.EntityTickEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 import java.util.Objects;
 
@@ -40,6 +45,7 @@ public class EffectEvents {
         LivingEntity livingEntity = event.getEntity();
         DamageSource source = event.getSource();
         float damageDealt = event.getAmount();
+        if (source.is(DamageTypes.THORNS)) return;
         if (livingEntity.hasEffect(AEffects.Thorns) && source.getEntity() != null && source.getEntity() instanceof LivingEntity attacker) {
             int amplifier = Objects.requireNonNull(livingEntity.getEffect(AEffects.Thorns)).getAmplifier();
             float damageReflect = (float) (damageDealt * CommonConfig.THORNS_DAMAGE_REFLECT.get() * (amplifier + 1)) + 1;
@@ -87,10 +93,11 @@ public class EffectEvents {
     }
 
     @SubscribeEvent
-    public void onPlayerTick(EntityTickEvent.Post event) {
-        if (!CommonConfig.ENABLE_WORLD_EVENTS.get() && !CommonConfig.ENABLE_POTION_SICKNESS.get()) return;
-        if (event.getEntity().level().isClientSide() || !(event.getEntity() instanceof Player player)) return;
+    public void onPlayerTick(PlayerTickEvent.Post event) {
+        Player player = event.getEntity();
+        if (player.level().isClientSide()) return;
         if (player.tickCount % 10 != 0) return;
+        if (!CommonConfig.ENABLE_WORLD_EVENTS.get() && !CommonConfig.ENABLE_POTION_SICKNESS.get()) return;
 
         int beneficialEffectCount = (int) player.getActiveEffects().stream()
                 .filter(instance -> instance.getEffect().value().getCategory() == MobEffectCategory.BENEFICIAL)
@@ -144,21 +151,6 @@ public class EffectEvents {
         }
     }
 
-    @OnlyIn(Dist.CLIENT)
-    @SubscribeEvent
-    public void MovementEvent(MovementInputUpdateEvent event) {
-        Minecraft player = Minecraft.getInstance();
-        if (event.getEntity().hasEffect(AEffects.Confusion)) {
-            Input input = event.getInput();
-            input.leftImpulse *= -1;
-            input.forwardImpulse *= -1;
-            input.up = !input.up;
-            input.down = !input.down;
-            input.jumping = player.options.keyShift.isDown();
-            input.shiftKeyDown = player.options.keyJump.isDown();
-        }
-    }
-
     @SubscribeEvent
     public void onEffectExpired(MobEffectEvent.Expired event) {
         if (event.getEffectInstance() != null) {
@@ -194,6 +186,27 @@ public class EffectEvents {
             player.getAbilities().flying = false;
             player.getAbilities().mayfly = false;
             player.onUpdateAbilities();
+        }
+    }
+
+    @SubscribeEvent
+    public void onProjectileImpact(ProjectileImpactEvent event) {
+        if (event.getRayTraceResult().getType() != HitResult.Type.BLOCK) return;
+        if (!(event.getProjectile() instanceof ThrownPotion thrownPotion)) return;
+        if (thrownPotion.level().isClientSide()) return;
+
+        Level level = thrownPotion.level();
+        Vec3 hitPos = event.getRayTraceResult().getLocation();
+        PotionContents contents = thrownPotion.getItem().getOrDefault(DataComponents.POTION_CONTENTS, PotionContents.EMPTY);
+
+        for (MobEffectInstance effect : contents.getAllEffects()) {
+            if (effect.is(AEffects.Blasting)) {
+                Blasting.explode(level, thrownPotion.getOwner(), event.getRayTraceResult().getLocation(), effect.getAmplifier());
+                break;
+            } else if (effect.is(AEffects.Lightning)) {
+                Lightning.summonLightning(level, hitPos, effect.getAmplifier());
+                break;
+            }
         }
     }
 }
