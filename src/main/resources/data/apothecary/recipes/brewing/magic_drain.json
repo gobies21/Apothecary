@@ -20,15 +20,5 @@
     "result": {
       "potion": "apothecary:long_magic_drain"
     }
-  },
-  "strong": {
-    "ingredients": [
-      {
-        "item": "minecraft:glowstone_dust"
-      }
-    ],
-    "result": {
-      "potion": "apothecary:strong_magic_drain"
-    }
   }
 }

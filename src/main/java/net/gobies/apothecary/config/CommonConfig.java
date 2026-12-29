@@ -71,10 +71,10 @@ public class CommonConfig {
     public static ForgeConfigSpec.ConfigValue<Integer> CORROSION_AMOUNT;
 
     public static ForgeConfigSpec.ConfigValue<Boolean> ENABLE_MAGIC_POWER;
-    public static ForgeConfigSpec.ConfigValue<Double> MAGIC_POWER_INCREASE;
+    public static ForgeConfigSpec.ConfigValue<Integer> MAGIC_POWER_INCREASE;
 
     public static ForgeConfigSpec.ConfigValue<Boolean> ENABLE_MAGIC_DRAIN;
-    public static ForgeConfigSpec.ConfigValue<Double> MAGIC_DRAIN_DECREASE;
+    public static ForgeConfigSpec.ConfigValue<Integer> MAGIC_DRAIN_DECREASE;
 
     public static ForgeConfigSpec.ConfigValue<Boolean> ENABLE_MANA_REGENERATION;
     public static ForgeConfigSpec.ConfigValue<Double> MANA_REGENERATION_INCREASE;
@@ -280,12 +280,12 @@ public class CommonConfig {
 
         BUILDER.push("Magic_Power");
         ENABLE_MAGIC_POWER = BUILDER.comment("Enable Magic Power").define("Enable", true);
-        MAGIC_POWER_INCREASE = BUILDER.comment("Damage increase provided by magic power potions in percentage").define("Magic_Power_Increase", 0.1);
+        MAGIC_POWER_INCREASE = BUILDER.comment("Damage increase provided by magic power potions").define("Magic_Power_Increase", 3);
         BUILDER.pop();
 
         BUILDER.push("Magic_Drain");
         ENABLE_MAGIC_DRAIN = BUILDER.comment("Enable Magic Drain").define("Enable", true);
-        MAGIC_DRAIN_DECREASE = BUILDER.comment("Damage decrease provided by magic drain potions in percentage").define("Magic_Drain_Increase", 0.1);
+        MAGIC_DRAIN_DECREASE = BUILDER.comment("Damage decrease provided by magic drain potions").define("Magic_Drain_Increase", 4);
         BUILDER.pop();
 
         BUILDER.push("Mana_Regeneration");

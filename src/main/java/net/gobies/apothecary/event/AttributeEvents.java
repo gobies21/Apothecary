@@ -5,6 +5,7 @@ import net.gobies.apothecary.util.AUtils;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
@@ -38,19 +39,35 @@ public class AttributeEvents {
         DamageSource source = event.getSource();
         float finalAmount = event.getAmount();
 
-        if (source.getEntity() instanceof LivingEntity attacker) {
+        Entity cause = source.getDirectEntity() instanceof LivingEntity ? source.getDirectEntity() : source.getEntity();
+        if (cause instanceof LivingEntity attacker) {
             if (attacker.getAttribute(AAttributes.DAMAGE_MULTIPLIER.get()) != null) {
                 double damageMultiplier = AAttributes.getDamageMultiplierValue(attacker);
                 finalAmount *= AUtils.getDamageMultiplier(damageMultiplier);
             }
 
             if (isMagicDamage(source)) {
-                if (attacker.getAttribute(AAttributes.MAGIC_DAMAGE.get()) != null) {
-                    double magicDamage = AAttributes.getMagicDamageValue(attacker);
-                    finalAmount *= AUtils.getMagicDamage(magicDamage);
+                var attribute = attacker.getAttribute(AAttributes.MAGIC_DAMAGE.get());
+                if (attribute != null) {
+                    double flatBonus = 0.0D;
+                    double base = attribute.getBaseValue();
+                    double multiplier = (base == 0.0D) ? 1.0D : base;
+
+                    for (var modifier : attribute.getModifiers()) {
+                        if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
+                            flatBonus += modifier.getAmount();
+                        } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_BASE) {
+                            multiplier += modifier.getAmount();
+                        } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_TOTAL) {
+                            multiplier *= (1.0D + modifier.getAmount());
+                        }
+                    }
+
+                    finalAmount += AUtils.getMagicDamage(flatBonus);
+
+                    finalAmount *= AUtils.getMagicDamage(multiplier);
                 }
             }
-
 
             if (source.is(DamageTypeTags.IS_PROJECTILE) || source.getDirectEntity() instanceof Projectile) {
                 var attribute = attacker.getAttribute(AAttributes.PROJECTILE_DAMAGE.get());
@@ -146,10 +163,8 @@ public class AttributeEvents {
     public void onLivingFall(LivingFallEvent event) {
         if (event.isCanceled()) return;
         LivingEntity livingEntity = event.getEntity();
-
         if (livingEntity.getAttribute(AAttributes.JUMP_HEIGHT.get()) != null) {
             double jumpHeight = AAttributes.getJumpHeightValue(livingEntity);
-
             float adjustedDistance = event.getDistance() - AUtils.getFallDistanceModifier(jumpHeight);
             event.setDistance(Math.max(0, adjustedDistance));
         }
@@ -158,9 +173,7 @@ public class AttributeEvents {
     @SubscribeEvent
     public void onBreakSpeed(PlayerEvent.BreakSpeed event) {
         if (event.isCanceled()) return;
-
         Player player = event.getEntity();
-
         if (player.getAttribute(AAttributes.DIG_SPEED.get()) != null) {
             double digSpeed = AAttributes.getDigSpeedValue(player);
             event.setNewSpeed(event.getNewSpeed() * AUtils.getDigSpeedMultiplier(digSpeed));

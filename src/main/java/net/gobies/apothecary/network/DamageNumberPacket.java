@@ -50,6 +50,6 @@ public record DamageNumberPacket(int entityId, float amount, int typeId) {
         double x = target.getX();
         double y = target.getY() + target.getBbHeight() * 0.75;
         double z = target.getZ();
-        mc.particleEngine.add(new DamageNumberParticle(level, x, y, z, msg.entityId, target.getBbWidth(), msg.amount, msg.typeId));
+        mc.particleEngine.add(new DamageNumberParticle(level, x, y, z, msg.amount, msg.entityId, msg.typeId));
     }
 }

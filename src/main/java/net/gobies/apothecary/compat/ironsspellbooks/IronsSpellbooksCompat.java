@@ -13,6 +13,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -55,9 +56,25 @@ public class IronsSpellbooksCompat {
         float finalAmount = event.getAmount();
 
         if (event.getSpellDamageSource().getEntity() instanceof LivingEntity attacker) {
-            if (attacker.getAttribute(AAttributes.MAGIC_DAMAGE.get()) != null) {
-                double magicDamage = AAttributes.getMagicDamageValue(attacker);
-                finalAmount *= AUtils.getMagicDamage(magicDamage);
+            var attribute = attacker.getAttribute(AAttributes.MAGIC_DAMAGE.get());
+            if (attribute != null) {
+                double flatBonus = 0.0D;
+                double base = attribute.getBaseValue();
+                double multiplier = (base == 0.0D) ? 1.0D : base;
+
+                for (var modifier : attribute.getModifiers()) {
+                    if (modifier.getOperation() == AttributeModifier.Operation.ADDITION) {
+                        flatBonus += modifier.getAmount();
+                    } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_BASE) {
+                        multiplier += modifier.getAmount();
+                    } else if (modifier.getOperation() == AttributeModifier.Operation.MULTIPLY_TOTAL) {
+                        multiplier *= (1.0D + modifier.getAmount());
+                    }
+                }
+
+                finalAmount += AUtils.getMagicDamage(flatBonus);
+
+                finalAmount *= AUtils.getMagicDamage(multiplier);
             }
         }
 

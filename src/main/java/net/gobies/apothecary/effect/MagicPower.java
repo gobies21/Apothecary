@@ -34,6 +34,6 @@ public class MagicPower extends MobEffect {
     }
 
     private AttributeModifier createModifier() {
-        return new AttributeModifier(MAGIC_DAMAGE, this::getDescriptionId, CommonConfig.MAGIC_POWER_INCREASE.get(), AttributeModifier.Operation.MULTIPLY_BASE);
+        return new AttributeModifier(MAGIC_DAMAGE, this::getDescriptionId, CommonConfig.MAGIC_POWER_INCREASE.get(), AttributeModifier.Operation.ADDITION);
     }
 }

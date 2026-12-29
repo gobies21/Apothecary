@@ -52,9 +52,10 @@ public class AAttributes {
         MAGIC_SHIELDING = ATTRIBUTES.register("magic_shielding", () -> new RangedAttribute("attribute.name.apothecary.magic_shielding", 0.0D, -20.0D, 20.0D).setSyncable(true));
 
         /*
-        * Increases magic damage dealt based on the value
-        * Every (0.1) value is equivalent to 10%
-        * Default = 1.0 (no damage multiplier)
+        * Increases magic damage based on the value, the way the attribute was given matters
+        * ADDITION = Every (1) value is equivalent to +1 magic damage (flat damage)
+        * MULTIPLY BASE - Every (0.1) value is equivalent to 10% (multiplied damage)
+        * If addition and multiply base modifiers are present the formula is = (magic damage + flat damage) * multiplied damage
         * If Irons Spellbooks is installed this attribute will also increase spell damage
         */
         MAGIC_DAMAGE = ATTRIBUTES.register("magic_damage", () -> new RangedAttribute("attribute.name.apothecary.magic_damage", 1.0D, 0.0D, 1024.0D).setSyncable(true));
@@ -62,7 +63,7 @@ public class AAttributes {
         /*
         * Increases projectile damage based on the value, the way the attribute was given matters
         * ADDITION = Every (1) value is equivalent to +1 projectile damage (flat damage)
-        * MULTIPLY BASE - Every (0.1) value is equivalent to 10% (multiplied  damage)
+        * MULTIPLY BASE - Every (0.1) value is equivalent to 10% (multiplied damage)
         * If addition and multiply base modifiers are present the formula is = (projectile damage + flat damage) * multiplied damage
         */
         PROJECTILE_DAMAGE = ATTRIBUTES.register("projectile_damage", () -> new RangedAttribute("attribute.name.apothecary.projectile_damage", 1.0D, -1024.0D, 1024.0D).setSyncable(true));

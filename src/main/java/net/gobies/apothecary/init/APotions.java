@@ -79,7 +79,6 @@ public class APotions {
     public static final RegistryObject<Potion> StrongCorrosion;
     public static final RegistryObject<Potion> MagicDrain;
     public static final RegistryObject<Potion> LongMagicDrain;
-    public static final RegistryObject<Potion> StrongMagicDrain;
     public static final RegistryObject<Potion> ManaExhaustion;
     public static final RegistryObject<Potion> LongManaExhaustion;
     public static final RegistryObject<Potion> StrongManaExhaustion;
@@ -215,9 +214,8 @@ public class APotions {
         LongCorrosion = POTIONS.register("long_corrosion", () -> new Potion(new MobEffectInstance(AEffects.Corrosion.get(),1800,0)));
         StrongCorrosion = POTIONS.register("strong_corrosion", () -> new Potion(new MobEffectInstance(AEffects.Corrosion.get(),450,1)));
 
-        MagicDrain = POTIONS.register("magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain.get(),900,0)));
-        LongMagicDrain = POTIONS.register("long_magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain.get(),1800,0)));
-        StrongMagicDrain = POTIONS.register("strong_magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain.get(),450,1)));
+        MagicDrain = POTIONS.register("magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain.get(),1800,0)));
+        LongMagicDrain = POTIONS.register("long_magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain.get(),4800,0)));
 
         ManaExhaustion = POTIONS.register("mana_exhaustion", () -> new Potion(new MobEffectInstance(AEffects.ManaExhaustion.get(),900,0)));
         LongManaExhaustion = POTIONS.register("long_mana_exhaustion", () -> new Potion(new MobEffectInstance(AEffects.ManaExhaustion.get(),1800,0)));
