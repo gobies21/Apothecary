@@ -280,12 +280,12 @@ public class CommonConfig {
 
         BUILDER.push("Magic_Power");
         ENABLE_MAGIC_POWER = BUILDER.comment("Enable Magic Power").define("Enable", true);
-        MAGIC_POWER_INCREASE = BUILDER.comment("Damage increase provided by magic power potions").define("Magic_Power_Increase", 3);
+        MAGIC_POWER_INCREASE = BUILDER.comment("Damage increase provided by magic power potions").define("Magic_Damage_Increase", 3);
         BUILDER.pop();
 
         BUILDER.push("Magic_Drain");
         ENABLE_MAGIC_DRAIN = BUILDER.comment("Enable Magic Drain").define("Enable", true);
-        MAGIC_DRAIN_DECREASE = BUILDER.comment("Damage decrease provided by magic drain potions").define("Magic_Drain_Increase", 4);
+        MAGIC_DRAIN_DECREASE = BUILDER.comment("Damage decrease provided by magic drain potions").define("Magic_Damage_Decrease", 4);
         BUILDER.pop();
 
         BUILDER.push("Mana_Regeneration");
