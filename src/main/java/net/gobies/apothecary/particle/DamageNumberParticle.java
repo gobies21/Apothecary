@@ -206,24 +206,28 @@ public class DamageNumberParticle extends Particle {
     }
 
     public static boolean merge(int entityId, float damage, int typeId) {
-        if (last == null || last.age > 1 || last.entityId != entityId || last.typeId != typeId) return false;
+        if (last == null || last.age > 1 || last.entityId != entityId) return false;
+        if ((last.typeId == -1) != (typeId == -1)) return false;
 
         double totalDamage = Double.parseDouble(last.damage) + Math.abs(damage);
         last.damage = last.formatAmount(totalDamage);
 
-        boolean isCrit = typeId == -2;
+        boolean isCrit = typeId == -2 || last.typeId == -2;
         if (isCrit) {
             last.damageColor = getColor(-2, null);
-            last.expression = last.getExpression(totalDamage, -2, null);
-            last.expressionColor = 0xFFAA00;
-        } else if (last.expression == null) {
+            if (last.expression == null) {
+                last.expression = last.getExpression(totalDamage, -2, null);
+                last.expressionColor = 0xFFAA00;
+            }
+        } else {
             String name = null;
             if (typeId >= 0) {
                 Registry<DamageType> registry = last.level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
                 ResourceLocation key = registry.getKey(Objects.requireNonNull(registry.byId(typeId)));
                 if (key != null) name = key.toString();
             }
-            last.expression = last.getExpression(totalDamage, typeId, name);
+            if (getColor(typeId, name) == getColor(0, null)) last.damageColor = getColor(0, null);
+            if (last.expression == null) last.expression = last.getExpression(totalDamage, typeId, name);
         }
 
         return true;
