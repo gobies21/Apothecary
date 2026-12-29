@@ -22,7 +22,7 @@ public class MagicPower extends MobEffect {
     @Override
     public void createModifiers(int amplifier, @NotNull BiConsumer<Holder<Attribute>, AttributeModifier> consumer) {
         double magicDamage = CommonConfig.MAGIC_POWER_INCREASE.get();
-        this.addAttributeModifier(AAttributes.MAGIC_DAMAGE, MAGIC_DAMAGE_KEY, magicDamage, AttributeModifier.Operation.ADD_MULTIPLIED_BASE);
+        this.addAttributeModifier(AAttributes.MAGIC_DAMAGE, MAGIC_DAMAGE_KEY, magicDamage, AttributeModifier.Operation.ADD_VALUE);
         super.createModifiers(amplifier, consumer);
     }
 }

@@ -25,9 +25,10 @@ public class ClientConfig {
     public static ModConfigSpec.ConfigValue<String> CRIT_COLOR;
     public static ModConfigSpec.ConfigValue<String> HEAL_COLOR;
     public static ModConfigSpec.ConfigValue<List<? extends String>> DAMAGE_TYPE_COLORS;
+    public static ModConfigSpec.ConfigValue<Boolean> CAP_DAMAGE;
 
     public static ModConfigSpec.ConfigValue<Boolean> ENABLE_DAMAGE_EXPRESSIONS;
-    public static ModConfigSpec.ConfigValue<Double> EXPRESSION_MIN_DAMAGE;
+    public static ModConfigSpec.ConfigValue<Double> EXPRESSION_DAMAGE_PERCENT;
     public static ModConfigSpec.ConfigValue<List<? extends String>> DAMAGE_EXPRESSIONS;
     public static ModConfigSpec.ConfigValue<List<? extends String>> CRIT_EXPRESSIONS;
     public static ModConfigSpec.ConfigValue<List<? extends String>> DAMAGE_TYPE_EXPRESSIONS;
@@ -54,13 +55,18 @@ public class ClientConfig {
         DAMAGE_COLOR = BUILDER.comment("Default color for damage numbers").define("Damage_Color", "#FF5555");
         CRIT_COLOR = BUILDER.comment("Default color for critical damage numbers").define("Crit_Color", "#FF5555");
         HEAL_COLOR = BUILDER.comment("Default color for healing numbers").define("Heal_Color", "#55FF55");
-        DAMAGE_TYPE_COLORS = BUILDER.comment("Damage type hex colors").defineListAllowEmpty("Damage_Type_Colors", List.of("minecraft:magic=#D966FF", "minecraft:indirect_magic=#D966FF", "minecraft:sonic_boom=#D966FF", "minecraft:thorns=#D966FF", "minecraft:in_fire=#F27100", "minecraft:on_fire=#F27100", "minecraft:lava=#F27100", "minecraft:wither=#736156"), entry -> entry instanceof String s && s.contains("=#"));
+        DAMAGE_TYPE_COLORS = BUILDER.comment("Damage type hex colors").defineListAllowEmpty("Damage_Type_Colors", List.of("minecraft:magic=#D966FF", "minecraft:indirect_magic=#D966FF", "minecraft:sonic_boom=#D966FF", "minecraft:thorns=#D966FF", "minecraft:in_fire=#F27100", "minecraft:on_fire=#F27100", "minecraft:lava=#F27100", "minecraft:freeze=#7AD7F0", "minecraft:wither=#736156"), entry -> entry instanceof String s && s.contains("=#"));
         ENABLE_DAMAGE_EXPRESSIONS = BUILDER.comment("Show comic-style expression words above big hits or crits").define("Enable_Damage_Expressions", true);
-        EXPRESSION_MIN_DAMAGE = BUILDER.comment("Minimum damage required for a non-crit hit to trigger an expression").defineInRange("Expression_Min_Damage", 20.0, 0.0, 1000.0);
+        EXPRESSION_DAMAGE_PERCENT = BUILDER.comment("Minimum percentage of a target's max health a hit must deal to show a damage expression (0.25 = 25%)").defineInRange("Min_Damage_Percent", 0.25, 0.0, 1.0);
         DAMAGE_EXPRESSIONS = BUILDER.comment("Default expressions when dealing damage above min damage").defineListAllowEmpty("Damage_Expressions", List.of("POW!", "WHACK!", "SMACK!", "CRACK!", "BAM!", "SLASH!", "BONK!"), entry -> entry instanceof String);
         CRIT_EXPRESSIONS = BUILDER.comment("Crit expressions when dealing critical hits").defineList("Crit_Expressions", List.of("CRIT!", "SMASH!", "WHAM!", "CRUNCH!", "THWACK!"), entry -> entry instanceof String);
-        DAMAGE_TYPE_EXPRESSIONS = BUILDER.comment("Damage type expressions, allows multiple expressions per damage type and optional hex colors (e.g. 'minecraft:magic=ZAP!', 'minecraft:arrow=HEADSHOT!, BOOM!, #123456')").defineListAllowEmpty("Damage_Type_Expressions", List.of(), entry -> entry instanceof String s && s.contains("="));
+        DAMAGE_TYPE_EXPRESSIONS = BUILDER.comment("Damage type expressions, allows multiple expressions per damage type and optional hex colors (e.g. 'minecraft:magic=ZAP!', 'minecraft:arrow=HEADSHOT!, BOOM!, #123456')").defineListAllowEmpty("Damage_Type_Expressions", List.of(
+                "minecraft:arrow=POW!, BANG!, THWACK!, HEADSHOT!, SNIPE!",
+                "minecraft:magic=ZAP!, KAZAM!, SHAZAM!, ARCANE!, HEXED!",
+                "minecraft:indirect_magic=ZAP!, KAZAM!, SHAZAM!, ARCANE!, HEXED!"
+        ), entry -> entry instanceof String s && s.contains("="));
         DECIMAL_FORMAT = BUILDER.comment("Decimal format for damage numbers (#.## will display 1.23)").define("Decimal_Format", "#");
+        CAP_DAMAGE = BUILDER.comment("Cap damage numbers to the targets remaining health").define("Cap_Damage", false);
         BUILDER.pop();
 
         SPEC = BUILDER.build();

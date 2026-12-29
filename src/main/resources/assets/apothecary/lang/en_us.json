@@ -235,16 +235,12 @@
 
   "item.minecraft.potion.effect.magic_drain": "Potion of Magic Drain",
   "item.minecraft.potion.effect.long_magic_drain": "Potion of Magic Drain",
-  "item.minecraft.potion.effect.strong_magic_drain": "Potion of Magic Drain",
   "item.minecraft.splash_potion.effect.magic_drain": "Splash Potion of Magic Drain",
   "item.minecraft.splash_potion.effect.long_magic_drain": "Splash Potion of Magic Drain",
-  "item.minecraft.splash_potion.effect.strong_magic_drain": "Splash Potion of Magic Drain",
   "item.minecraft.lingering_potion.effect.magic_drain": "Lingering Potion of Magic Drain",
   "item.minecraft.lingering_potion.effect.long_magic_drain": "Lingering Potion of Magic Drain",
-  "item.minecraft.lingering_potion.effect.strong_magic_drain": "Lingering Potion of Magic Drain",
   "item.minecraft.tipped_arrow.effect.magic_drain": "Arrow of Magic Drain",
   "item.minecraft.tipped_arrow.effect.long_magic_drain": "Arrow of Magic Drain",
-  "item.minecraft.tipped_arrow.effect.strong_magic_drain": "Arrow of Magic Drain",
   "effect.apothecary.magic_drain": "Magic Drain",
 
   "item.minecraft.potion.effect.mana_regeneration": "Potion of Mana Regeneration",

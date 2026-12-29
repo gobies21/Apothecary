@@ -17,10 +17,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FastColor;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
-import org.joml.Vector3f;
 
 import javax.annotation.Nullable;
 import java.text.DecimalFormat;
@@ -33,25 +33,23 @@ public class DamageNumberParticle extends Particle {
     private @Nullable String expression;
     private int expressionColor = 0xFFAA00;
     private final int entityId;
+    private final int typeId;
     private final double targetX;
     private double targetY;
     private final double targetZ;
     private static @Nullable DamageNumberParticle last;
 
-    public DamageNumberParticle(ClientLevel level, double x, double y, double z, int entityId, double width, double damage, int typeId) {
+    public DamageNumberParticle(ClientLevel level, double x, double y, double z, double damage, int entityId, int typeId) {
         super(level, x, y, z);
         this.entityId = entityId;
+        this.typeId = typeId;
         this.lifetime = 17;
         this.gravity = 1.35F;
         this.friction = 0.85F;
 
-        Vector3f left = Minecraft.getInstance().gameRenderer.getMainCamera().getLeftVector();
-        float side = this.random.nextBoolean() ? 1.0F : -1.0F;
-        double sideOffset = (width * 0.35) + 0.1 + this.random.nextDouble() * 0.08;
-
-        this.targetX = x + (left.x() * side * sideOffset);
-        this.targetY = y;
-        this.targetZ = z + (left.z() * side * sideOffset);
+        this.targetX = x + (this.random.nextDouble() - 0.5) * 0.5;
+        this.targetY = y + 1.0 + this.random.nextDouble() * 0.2;
+        this.targetZ = z + (this.random.nextDouble() - 0.5) * 0.5;
         this.setPos(this.targetX, this.targetY, this.targetZ);
         this.xo = this.x;
         this.yo = this.y;
@@ -70,14 +68,13 @@ public class DamageNumberParticle extends Particle {
         this.damageColor = getColor(typeId, name);
         this.expression = getExpression(damage, typeId, name);
 
-        boolean isHeal = typeId == -1;
-        if (!isHeal) last = this;
+        last = this;
     }
 
     @Override
     public void render(@NotNull VertexConsumer consumer, @NotNull Camera camera, float partialTick) {
         float progress = (this.age + partialTick) / this.lifetime;
-        float baseSize = 0.035F * ClientConfig.DAMAGE_NUMBER_SIZE.get().floatValue();
+        float baseSize = 0.040F * ClientConfig.DAMAGE_NUMBER_SIZE.get().floatValue();
 
         Vec3 cameraPos = camera.getPosition();
         Vec3 anchor = new Vec3(
@@ -85,7 +82,7 @@ public class DamageNumberParticle extends Particle {
                 Mth.lerp(partialTick, this.yo, this.y),
                 Mth.lerp(partialTick, this.zo, this.z)
         );
-        Vec3 renderPos = anchor.add(cameraPos.subtract(anchor).normalize().scale(0.65));
+        Vec3 renderPos = anchor.add(cameraPos.subtract(anchor).normalize().scale(0.9));
 
         PoseStack pose = new PoseStack();
         pose.translate(renderPos.x - cameraPos.x, renderPos.y - cameraPos.y, renderPos.z - cameraPos.z);
@@ -172,8 +169,14 @@ public class DamageNumberParticle extends Particle {
 
     private @Nullable String getExpression(double damage, int typeId, @Nullable String name) {
         if (typeId == -1 || typeId <= -3 || !ClientConfig.ENABLE_DAMAGE_EXPRESSIONS.get()) return null;
+
+        double amount = getDisplayAmount(damage);
+        double minPercent = ClientConfig.EXPRESSION_DAMAGE_PERCENT.get();
+        if (minPercent > 0.0 && this.level.getEntity(this.entityId) instanceof LivingEntity target) {
+            if (amount < target.getMaxHealth() * minPercent) return null;
+        }
+
         if (typeId == -2) return pickRandom(ClientConfig.CRIT_EXPRESSIONS.get());
-        if (damage < ClientConfig.EXPRESSION_MIN_DAMAGE.get()) return null;
 
         if (name != null) {
             for (String entry : ClientConfig.DAMAGE_TYPE_EXPRESSIONS.get()) {
@@ -188,7 +191,11 @@ public class DamageNumberParticle extends Particle {
                     string = string.substring(0, hash);
                 }
 
-                List<String> words = Arrays.stream(string.split(",")).map(String::trim).filter(s -> !s.isEmpty()).toList();
+                List<String> words = new ArrayList<>();
+                for (String part : string.split(",")) {
+                    String trimmed = part.trim();
+                    if (!trimmed.isEmpty()) words.add(trimmed);
+                }
                 return pickRandom(words);
             }
         }
@@ -201,16 +208,24 @@ public class DamageNumberParticle extends Particle {
     }
 
     public static boolean merge(int entityId, float damage, int typeId) {
-        if (last == null || last.age > 0 || last.entityId != entityId) return false;
+        if (last == null || last.age > 1 || last.entityId != entityId || last.typeId != typeId) return false;
 
         double totalDamage = Double.parseDouble(last.damage) + Math.abs(damage);
-        last.damage = formatAmount(totalDamage);
+        last.damage = last.formatAmount(totalDamage);
 
         boolean isCrit = typeId == -2;
         if (isCrit) {
             last.damageColor = getColor(-2, null);
             last.expression = last.getExpression(totalDamage, -2, null);
             last.expressionColor = 0xFFAA00;
+        } else if (last.expression == null) {
+            String name = null;
+            if (typeId >= 0) {
+                Registry<DamageType> registry = last.level.registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
+                ResourceLocation key = registry.getKey(Objects.requireNonNull(registry.byId(typeId)));
+                if (key != null) name = key.toString();
+            }
+            last.expression = last.getExpression(totalDamage, typeId, name);
         }
 
         return true;
@@ -231,8 +246,16 @@ public class DamageNumberParticle extends Particle {
         return results;
     }
 
-    private static String formatAmount(double value) {
-        double amount = Math.max(1.0, Math.abs(value));
+    private double getDisplayAmount(double value) {
+        double max = 999999.0;
+        if (ClientConfig.CAP_DAMAGE.get() && this.level.getEntity(this.entityId) instanceof LivingEntity target && target.getHealth() > 0.0F) {
+            max = Math.max(1.0, Math.min(max, target.getHealth() + target.getAbsorptionAmount()));
+        }
+        return Mth.clamp(Math.abs(value), 1.0, max);
+    }
+
+    private String formatAmount(double value) {
+        double amount = getDisplayAmount(value);
         try {
             return new DecimalFormat(ClientConfig.DECIMAL_FORMAT.get(), DecimalFormatSymbols.getInstance(Locale.ROOT)).format(amount);
         } catch (IllegalArgumentException e) {

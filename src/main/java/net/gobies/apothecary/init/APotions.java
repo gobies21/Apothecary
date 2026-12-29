@@ -80,7 +80,6 @@ public class APotions {
     public static final DeferredHolder<Potion, Potion> StrongCorrosion;
     public static final DeferredHolder<Potion, Potion> MagicDrain;
     public static final DeferredHolder<Potion, Potion> LongMagicDrain;
-    public static final DeferredHolder<Potion, Potion> StrongMagicDrain;
     public static final DeferredHolder<Potion, Potion> ManaExhaustion;
     public static final DeferredHolder<Potion, Potion> LongManaExhaustion;
     public static final DeferredHolder<Potion, Potion> StrongManaExhaustion;
@@ -217,7 +216,6 @@ public class APotions {
 
         MagicDrain = POTIONS.register("magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain,900,0)));
         LongMagicDrain = POTIONS.register("long_magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain,1800,0)));
-        StrongMagicDrain = POTIONS.register("strong_magic_drain", () -> new Potion(new MobEffectInstance(AEffects.MagicDrain,450,1)));
 
         ManaExhaustion = POTIONS.register("mana_exhaustion", () -> new Potion(new MobEffectInstance(AEffects.ManaExhaustion,900,0)));
         LongManaExhaustion = POTIONS.register("long_mana_exhaustion", () -> new Potion(new MobEffectInstance(AEffects.ManaExhaustion,1800,0)));
