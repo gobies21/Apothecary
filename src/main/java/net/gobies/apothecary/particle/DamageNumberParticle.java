@@ -133,7 +133,7 @@ public class DamageNumberParticle extends Particle {
 
     @Override
     public @NotNull ParticleRenderType getRenderType() {
-        return ParticleRenderType.PARTICLE_SHEET_TRANSLUCENT;
+        return ParticleRenderType.CUSTOM;
     }
 
     private static void drawText(PoseStack pose, String line, float y, int rgb, int alpha) {
