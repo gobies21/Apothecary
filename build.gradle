@@ -93,11 +93,12 @@ repositories {
 
 dependencies {
 
-    implementation "curse.maven:irons-spells-n-spellbooks-855414:8202148"
-    implementation "curse.maven:irons-lib-1492763:7907336"
+    implementation "curse.maven:irons-spells-n-spellbooks-855414:10753741"
+    implementation "curse.maven:irons-lib-1492763:10754008"
     implementation "curse.maven:geckolib-388172:7707149"
     implementation "curse.maven:curios-309927:6529130"
     implementation "curse.maven:playeranimator-658587:7389814"
+    implementation "curse.maven:skillcasting-1889714:10753572"
     implementation "curse.maven:jei-238222:7420587"
 
     implementation "curse.maven:attributefix-280510:7115922"

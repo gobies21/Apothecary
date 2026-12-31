@@ -1,9 +1,9 @@
 package net.gobies.apothecary.compat.ironsspellbooks;
 
-import io.redspace.ironsspellbooks.api.events.SpellDamageEvent;
-import io.redspace.ironsspellbooks.api.registry.AttributeRegistry;
 import io.redspace.ironsspellbooks.entity.mobs.dead_king_boss.DeadKingBoss;
 import io.redspace.ironsspellbooks.entity.mobs.necromancer.NecromancerEntity;
+import io.redspace.ironsspellbooks.registries.AttributeRegistry;
+import io.redspace.ironsspellbooks.spells.SpellDamageSource;
 import net.gobies.apothecary.config.CommonConfig;
 import net.gobies.apothecary.init.AAttributes;
 import net.gobies.apothecary.init.AEffects;
@@ -15,6 +15,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
@@ -48,13 +49,15 @@ public class IronsSpellbooksCompat {
         }
     }
 
-    @SubscribeEvent
-    public void onSpellDamage(SpellDamageEvent event) {
-        if (event.getEntity().level().isClientSide()) return;
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onSpellDamage(LivingIncomingDamageEvent event) {
         LivingEntity victim = event.getEntity();
+        if (victim.level().isClientSide()) return;
+        if (!(event.getSource() instanceof SpellDamageSource spellSource)) return;
+
         float finalAmount = event.getAmount();
 
-        if (event.getSpellDamageSource().getEntity() instanceof LivingEntity attacker) {
+        if (spellSource.getEntity() instanceof LivingEntity attacker) {
             var attribute = attacker.getAttribute(AAttributes.MAGIC_DAMAGE);
             if (attribute != null) {
                 double flatBonus = 0.0D;
@@ -71,7 +74,6 @@ public class IronsSpellbooksCompat {
                 }
 
                 finalAmount += AUtils.getMagicDamage(flatBonus);
-
                 finalAmount *= AUtils.getMagicDamage(multiplier);
             }
         }
@@ -82,7 +84,7 @@ public class IronsSpellbooksCompat {
             finalAmount *= AUtils.getMagicShielding(halvedResistance);
         }
 
-        event.setAmount(Math.max(0, finalAmount));
+        event.setAmount(Math.max(0.0F, finalAmount));
     }
 
     public static Holder<Attribute> manaRegenerationAttribute() {
